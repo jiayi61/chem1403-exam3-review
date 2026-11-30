@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>CHEM1403 Exam 3 总复习（CH14 pt.2 + CH21 + CH19）</title>
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --text: #1f2328; --muted: #6b7280; --border: #e3e3df;
+    --accent: #2563eb; --accent-bg: #e8effd;
+    --ok: #15803d; --ok-bg: #e3f6e8; --bad: #b91c1c; --bad-bg: #fde8e8; --warn: #a16207; --warn-bg: #fdf3d7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --card: #1b1e23; --text: #e6e8eb; --muted: #9aa3ad; --border: #2c3138;
+      --accent: #6ea1ff; --accent-bg: #1d2b45;
+      --ok: #5fd28a; --ok-bg: #16301f; --bad: #ff8a8a; --bad-bg: #3a1c1c; --warn: #f0c35a; --warn-bg: #3a2f14;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; }
+  .stats { color: var(--muted); font-size: 13px; }
+  .stats b { color: var(--text); font-weight: 600; }
+  .stats .ok b { color: var(--ok); } .stats .bad b { color: var(--bad); }
+  .bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin: 10px 0; display: flex; }
+  .bar span { display: block; height: 100%; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; }
+  .tab, .chip, .btn { border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tab.active, .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab.reset { margin-left: auto; color: var(--muted); }
+  .tab.reset.armed { color: var(--bad); border-color: var(--bad); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 12px; }
+  .chip { font-size: 12px; padding: 2px 10px; }
+  main { padding: 16px 0 60px; }
+  .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .card.right { border-left: 4px solid var(--ok); }
+  .card.wrong { border-left: 4px solid var(--bad); }
+  .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .tag { background: var(--accent-bg); color: var(--accent); border-radius: 4px; padding: 0 6px; }
+  .badge { border-radius: 4px; padding: 0 6px; font-weight: 600; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.wb { background: var(--warn-bg); color: var(--warn); }
+  .stem { font-weight: 500; margin-bottom: 10px; }
+  .opts { display: grid; gap: 6px; }
+  .opt { text-align: left; border: 1px solid var(--border); background: transparent; color: var(--text);
+    border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; display: flex; gap: 10px; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:disabled { cursor: default; }
+  .opt .L { font-weight: 600; color: var(--muted); min-width: 1.2em; }
+  .opt.selected { border-color: var(--accent); background: var(--accent-bg); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.correct .L { color: var(--ok); }
+  .opt.wrongpick { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.wrongpick .L { color: var(--bad); }
+  .actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ok { border-color: var(--ok); color: var(--ok); }
+  .btn.bad { border-color: var(--bad); color: var(--bad); }
+  .btn.ok.on { background: var(--ok); color: #fff; }
+  .btn.bad.on { background: var(--bad); color: #fff; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .ans { margin-top: 12px; padding: 10px 14px; border-radius: 8px; background: var(--bg); border: 1px dashed var(--border); }
+  .ans .k { font-weight: 600; color: var(--ok); }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+  .notes h2 { font-size: 16px; margin: 0 0 8px; }
+  .notes table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  .notes th, .notes td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+  .notes th { background: var(--accent-bg); }
+  .notes ul, .notes ol { padding-left: 20px; margin: 6px 0; }
+  /* mobile: header must not cover the screen; topic chips scroll sideways */
+  @media (max-width: 640px) {
+    header { position: static; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
+    .chips .chip { flex: 0 0 auto; font-size: 13px; padding: 4px 10px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>CHEM1403 Exam 3 总复习（CH14 pt.2 + CH21 + CH19）</h1><div class="stats" id="stats"></div></div>
+  <div class="bar" id="bar"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap" id="list"></main>
+<div id="notesSrc" hidden><p class="note">Exam 3 · 12/2 · 25 道选择题（MC）× 4 分 · 75 分钟 · 按章节分区，每一区最后几题最难。范围（scope）：<b>CH14 第 2 部分 + CH21 + CH19</b>。两份样卷都是 CH14 占 5 题、CH21 占 10 题、CH19 占 10 题。公式纸（equation sheet）只有 c = νλ、E = hν、CFSE = (#e_g)(3/5)Δₒ − (#t₂g)(2/5)Δₒ。</p>
+
+<div class="card"><h2>怎么用这一页</h2>
+<table><tr><th>顺序</th><th>做什么</th></tr>
+<tr><td>1</td><td>先看下面「⭐ 样卷新考点」，这些是之前三个练习页<b>没讲过</b>的</td></tr>
+<tr><td>2</td><td>再按章节看知识点：CH14 → CH21 → CH19</td></tr>
+<tr><td>3</td><td>去「全部题目」，先做带 <b>★ 样卷补充</b> 的分类，再做各章分类</td></tr>
+<tr><td>4</td><td>做错的题会自动进「错题本」，考前一晚只刷错题本</td></tr></table>
+<p>进度自动存在这台设备的浏览器里（手机和电脑各存各的）。请不要用无痕模式（private browsing），否则关掉就没了。</p>
+</div>
+
+<div class="card"><h2>⭐ 样卷新考点（sample-exam topics not covered before）</h2>
+<table><tr><th>考点</th><th>要点</th></tr>
+<tr><td><b>18 电子规则（18-electron rule）</b><br>讲义 p.171</td><td>只有 σ 键的八面体 ML₆ 分子轨道图（MO diagram）：金属 9 个价轨道（5 个 3d + 1 个 4s + 3 个 4p）+ 6 个配体轨道 = <b>15 个 MO</b>。<br>• 最低的 6 个是成键 MO（σ_s、σ_p、σ_d），由配体的 6 对电子填满（12 e⁻）<br>• 中间 3 个 t₂g 是<b>非键（nonbonding）</b>，完全是金属的轨道<br>• 再往上是 e_g*（反键 antibonding），t₂g 和 e_g* 之间的差就是 Δₒ<br>把 6 个成键 + 3 个非键 = 9 个轨道填满 → <b>18 个电子最稳定</b>。例：Cr(CO)₆，Cr 有 6 个价电子 + 6 × 2 = 18。</td></tr>
+<tr><td><b>价键波函数（VB wavefunction）</b></td><td>两个原子 A、B 各出一个电子（电子 1、电子 2）：<br><b>Ψ = C₁[φ_A(1)φ_B(2) + φ_A(2)φ_B(1)]</b>，成键用「+」。<br>φ 要用<b>价层（valence）</b>轨道：H₂ 用 1s，Li₂ 用 2s，<b>Na₂ 用 3s</b>（不是 1s）。</td></tr>
+<tr><td><b>简单 VBT（不杂化）判断能否成键</b></td><td>只看<b>基态（ground state）有没有未成对电子</b>。Li 2s¹ 有 1 个、B 2p¹ 有 1 个、C 2p² 有 2 个、N 2p³ 有 3 个；<b>Be 2s² 没有未成对电子 → 不能和 C 成键</b>。</td></tr>
+<tr><td><b>π 反馈键的轨道对称性（orbital symmetry）</b></td><td>只有<b>相位（phase）能对上</b>的轨道才能重叠。侧向结合的 M(H₂)：σ 给电子是 H₂ σ → 金属；π 反馈是金属 <b>d_xz</b> → H₂ 的 <b>σ*</b>（σ* 中间有节面，正好和 d_xz 的「+ −」两瓣对上）。H₂ 没有 π 或 π* 轨道。</td></tr>
+<tr><td><b>d 区周期趋势（periodic trends）</b></td><td><b>M–M 键最强、熔点最高在 d 区中间（第 5–6 族）</b>：成键 MO 填满、反键还没开始填。<b>越往下的行越强</b>（4d、5d 轨道更大，重叠更好）：Mo &gt; Cr，<b>W 熔点最高</b>。<br>最高氧化态 = 族序数（Sc +3 … Mn +7），最高到 <b>Os +8（OsO₄）</b>，过了中间就下降（Ni 最多约 +2/+3）。</td></tr>
+<tr><td><b>老师写杂化的方式</b> ⚠️</td><td>平面正方形（square planar）写成 <b>sp²d</b>（= dsp²）。八面体标准答案选 <b>d²sp³</b>，连高自旋的 [Mn(H₂O)₆]²⁺ 也是。</td></tr>
+<tr><td><b>烷烃系统命名（IUPAC naming）</b></td><td>① 找<b>最长碳链（longest chain）</b>定主名（heptane…）② 从<b>离取代基最近</b>的一端编号，让位号（locants）最小 ③ 取代基（substituent）按<b>字母顺序</b>（ethyl 在 methyl 前），di/tri 不算字母 ④ 写成「位号-取代基 主链」。例：CH₃CH₂CH(C₂H₅)CH(CH₃)CH₂CH₂CH₃ = <b>3-ethyl-4-methylheptane</b>。</td></tr>
+<tr><td><b>数同分异构体（isomer count）</b></td><td>C₄H₁₀：2 个（butane、2-methylpropane）；C₅H₁₂：3 个；C₆H₄BrCl（苯环二取代）：3 个（ortho / meta / para）。2,2,4-三甲基戊烷是 C₈H₁₈ → 和 octane 互为异构体。</td></tr>
+<tr><td><b>数手性碳（chiral carbons）</b></td><td>连 <b>4 个不同基团</b>的 sp³ C。别忘了<b>隐含的 H</b>。环上一个 C 如果两边的环一样，就<b>不是</b>手性的。<br><b>费歇尔投影式（Fischer projection）</b>：竖线上下排列的链，每个「十字交叉点」是一个 C；横线指向你，竖线指向纸后。CH₂OH 端和 C=O 不是手性碳。核酮糖（ribulose，酮戊糖）有 2 个手性碳；开链葡萄糖（glucose，醛己糖）有 4 个。</td></tr>
+<tr><td><b>数共平面原子（coplanar atoms）</b></td><td>直接连在<b>连续 sp² 体系</b>上的原子都在同一个平面，<b>包括隐含的 H</b>。例：丙烯 CH₂=CH–CH₃ 一定共平面的原子 = 2 个 sp² C + 3 个 H + CH₃ 的 C = 6。</td></tr>
+<tr><td><b>自由旋转与构象（rotation &amp; conformations）</b></td><td>单 σ 键可以自由旋转；<b>双键、三键、环里的键不能</b>。数可以自由旋转的键时，环外和双键外的单键全算，包括 C–H。<b>构象（conformations）</b>是绕单键旋转产生的不同形状，能量不同，但<b>不是</b>异构体。</td></tr>
+<tr><td><b>离域 π 数 p 轨道（π-system with nitro）</b></td><td>硝基（nitro，–NO₂）的 N 和<b>两个 O</b>都是 sp²，各出一个 p 轨道参与 π 体系（画共振式就能看出来）。数轨道就是数 sp² 原子。</td></tr>
+<tr><td><b>聚酯（polyester）</b></td><td>二元醇（diol）HO–R–OH + 二元酸（diacid）HOOC–R′–COOH → 酯键 –C(=O)–O– 连起来，每连一次掉一个 H₂O。和尼龙（酰胺键）是同一个思路。</td></tr>
+<tr><td>可能不考</td><td>醇的氧化：仲醇 (CH₃)₂CHOH + KMnO₄ → 丙酮（acetone，酮 ketone）。伯醇 / 仲醇（primary / secondary alcohol）。样卷上写着 "depending on lecture coverage"。</td></tr>
+</table></div>
+
+<h2 style="margin:28px 0 8px">第一部分 · CH14 第 2 部分：价键理论、杂化与离域 π（VBT, hybridization &amp; delocalized π）</h2>
+
+<div class="card"><h2>CH14-1. 杂化判断（hybridization）</h2>
+<p><b>电子域数（electron domains）= 连的原子数 + 孤对数</b>（双键、三键都只算 1 个域）。</p>
+<table><tr><th>电子域</th><th>杂化</th><th>形状 / 角度</th><th>例子</th></tr>
+<tr><td>2</td><td>sp</td><td>直线 linear，180°</td><td>BeCl₂、CO₂、HCN、C≡C 的 C</td></tr>
+<tr><td>3</td><td>sp²</td><td>平面三角 trigonal planar，120°</td><td>BF₃、SO₂、SO₃、O₃、C=C 和 C=O 的 C</td></tr>
+<tr><td>4</td><td>sp³</td><td>四面体 tetrahedral，109.5°</td><td>CH₄、NH₄⁺、H₂O（孤对把角压到 104.5°）</td></tr>
+<tr><td>5</td><td>dsp³</td><td>三角双锥 trigonal bipyramidal</td><td>PCl₅、ClF₃</td></tr>
+<tr><td>6</td><td>d²sp³</td><td>八面体 octahedral</td><td>SF₆</td></tr></table>
+<p>n 个原子轨道杂化 → n 个杂化轨道。sp² 剩 1 个未杂化的 p（垂直于平面）用来形成 π 键；sp 剩 2 个 p。</p>
+<p>C 为什么要激发（promotion）：2s²2p² → 2s¹2p³ 花约 190 kJ/mol，但能多形成 2 根 C–H，每根放出约 400 kJ/mol，划算。</p>
+</div>
+
+<div class="card"><h2>CH14-2. σ / π 键计数</h2>
+<table><tr><th>键</th><th>组成</th></tr>
+<tr><td>单键</td><td>1 σ</td></tr>
+<tr><td>双键</td><td>1 σ + 1 π</td></tr>
+<tr><td>三键</td><td>1 σ + 2 π（N₂：1 σ + 2 π）</td></tr></table>
+<p>例：乙炔 HC≡CH 3σ 2π；乙烯 5σ 1π；醋酸 CH₃COOH 7σ 1π；丙烯腈 CH₂=CH–C≡N 6σ 3π；乙烯酮（ketene）H₂C=C=O 4σ 2π。</p>
+<p>VBT 的键是<b>定域的（localized）</b>，只属于两个原子；MO 理论的轨道分布在整个分子上。</p>
+</div>
+
+<div class="card"><h2>CH14-3. 离域 π（delocalized π）与键级（bond order）</h2>
+<p>n 个相邻的 sp² 原子各出 1 个 p_z → 组合成 <b>n 个 π MO</b>：下面一半成键（π），上面一半反键（π*），n 是奇数时中间一个是<b>非键（π_nb）</b>。第 k 个 π MO 有 k − 1 个节点（node）。</p>
+<table><tr><th>3 中心（O₃、NO₂⁻、醋酸根 acetate）</th><th>系数（coefficients）</th><th>节点</th></tr>
+<tr><td>π（成键）</td><td>+ + +</td><td>0</td></tr>
+<tr><td>π_nb（非键）</td><td>+ 0 −，中间原子系数为 0</td><td>1（在中间原子上）</td></tr>
+<tr><td>π*（反键）</td><td>+ − +</td><td>2</td></tr></table>
+<p>4 个 π 电子 → 填 π 和 π_nb，HOMO = π_nb，LUMO = π*。</p>
+<p><b>平均键级 = 1（σ）+ 成键的 π 键数 ÷ 共享的键数</b></p>
+<table><tr><th>物种</th><th>π 键</th><th>共享的键</th><th>每根键级</th></tr>
+<tr><td>O₃、NO₂⁻、醋酸根</td><td>1</td><td>2</td><td>1.5</td></tr>
+<tr><td>NO₃⁻、CO₃²⁻</td><td>1</td><td>3</td><td>4/3</td></tr>
+<tr><td>苯（benzene）</td><td>3</td><td>6</td><td>1.5</td></tr></table>
+<p>苯：每个 C sp²，6 个 π 电子填 3 个成键 π MO（HOMO 是简并的 π₂/π₃）；每两个 C 之间 1 根 σ(sp²–sp²)，加上离域在 6 个 C 上的 3 个 π MO。</p>
+</div>
+
+<h2 style="margin:28px 0 8px">第二部分 · CH21：有机分子与聚合物（organic molecules &amp; polymers）</h2>
+
+
+<div class="card"><h2>考前 1 分钟速记（cheat sheet）</h2>
+<table>
+<tr><th>考点</th><th>一句话</th></tr>
+<tr><td>键长 / 键能（bond length / bond strength）</td><td>C–C 1.54 Å / 345；C=C 1.34 / 612；C≡C 1.20 / 809；C–H 1.10 / 413 kJ/mol。π 键（π bond）比 σ 键（σ bond）弱。</td></tr>
+<tr><td>通式（general formula）</td><td>烷烃（alkane）CₙH₂ₙ₊₂；环烷烃（cycloalkane）、烯烃（alkene）CₙH₂ₙ；炔烃（alkyne）CₙH₂ₙ₋₂</td></tr>
+<tr><td>杂化（hybridization）</td><td>单键 C sp³（109.5°，四面体 tetrahedral）；C=C 的 C sp²（120°，平面 planar）；C≡C 的 C sp（180°，直线 linear）</td></tr>
+<tr><td>能不能转（rotation）</td><td>C–C 单键（single bond，σ）能自由旋转（free rotation）；C=C 不能（π 键会断）；环（ring）也不能；丁二烯（butadiene）的 C2–C3 也不能</td></tr>
+<tr><td>异构体（isomers）</td><td>结构异构（constitutional isomer）：连接不同；顺反（cis/trans）：C=C 两头各有两个不同基团（group）；旋光（optical）：C 连 4 个不同基团 = 手性碳（chiral carbon）</td></tr>
+<tr><td>丁二烯（1,3-butadiene）</td><td>4 个 p_z → 4 个 π 分子轨道（π MO），4 个 π 电子；HOMO = π₂，LUMO = π₃∗；πₙ 有 n−1 个节点（node）</td></tr>
+<tr><td>苯（benzene）</td><td>6 个 p_z → 3 个成键（bonding）+ 3 个反键（antibonding）；6 个 π 电子；HOMO = π₂/π₃（简并 degenerate）；π 键级（bond order）3，每根 C–C 1.5</td></tr>
+<tr><td>官能团（functional groups）</td><td>-ol 醇（alcohol），-al 醛（aldehyde），-one 酮（ketone），-oic acid 羧酸（carboxylic acid），-oate 酯（ester），-amine 胺（amine），amide 酰胺</td></tr>
+<tr><td>缩合（condensation）</td><td>醇 + 醇 → 醚（ether）；酸 + 醇 → 酯（ester）；酸 + 胺 → 酰胺（amide）；都脱 H₂O</td></tr>
+<tr><td>聚合（polymerization）</td><td>加成聚合（addition，自由基 radical，聚乙烯 polyethylene，不掉小分子）vs 缩合聚合（condensation，尼龙 nylon 6,6，掉 H₂O）</td></tr>
+<tr><td>生物聚合物（biopolymers）</td><td>蛋白质（protein）= 氨基酸（amino acid）+ 酰胺键（amide / peptide bond）；淀粉（starch）= 葡萄糖（glucose）+ C1–O–C4 醚键（ether / glycoside link）；DNA = 糖–磷酸骨架（sugar–phosphate backbone）+ 碱基（bases）</td></tr>
+</table></div>
+
+<div class="card"><h2>1. 为什么碳特别（why carbon，p.153–154）</h2>
+<ol>
+<li><b>成链（catenation）</b>：C 和 C 自己连，形成链（chain）和环（ring）。</li>
+<li><b>4 价（valence of 4）</b>：能组合单键（single）、双键（double）、三键（triple），是好用的「积木（building block）」。</li>
+<li><b>原子小（small atom）</b>：轨道紧凑（compact orbitals），重叠好（good overlap），键强（strong bonds）。</li>
+<li><b>电负性居中（intermediate electronegativity）</b>：C 2.6、H 2.2，C–H 几乎不极性（nonpolar），是共价键（covalent）。只含 C、H 的叫<b>烃（hydrocarbon）</b>。</li>
+</ol>
+<table><tr><th>键（bond）</th><th>键长（length，Å）</th><th>键能（strength，kJ/mol）</th></tr>
+<tr><td>C–C</td><td>1.54</td><td>345</td></tr><tr><td>C=C</td><td>1.34</td><td>612</td></tr>
+<tr><td>C≡C</td><td>1.20</td><td>809</td></tr><tr><td>C–H</td><td>1.10</td><td>413</td></tr></table>
+<p><b>考点：</b>612 &lt; 2 × 345。第二根键是 π 键，π 是肩并肩重叠（side-by-side overlap），<b>两核连线（internuclear axis）上没有电子密度（electron density）</b>，所以比 σ 弱。第 2 根键贡献 612 − 345 = 267，第 3 根 809 − 612 = 197。</p>
+</div>
+
+<div class="card"><h2>2. 烷烃（alkane）与构象（conformation，p.154–155）</h2>
+<ul>
+<li>直链（straight chain）烷烃 <b>CₙH₂ₙ₊₂</b>，例：正丁烷（n-butane）CH₃–CH₂–CH₂–CH₃。n = normal，表示直链。CH₃– 叫甲基（methyl），–CH₂– 叫亚甲基（methylene）。</li>
+<li>每个 C 都是 <b>sp³</b>，四面体（tetrahedral）。</li>
+<li><b>C–C 单键能自由旋转（free rotation）</b>：σ 键绕键轴对称（symmetric about the bond axis），转动不影响重叠。</li>
+<li>转出来的不同形状叫<b>构象（conformation）</b>。<b>交错式（staggered）</b>最稳定：两头的基团（substituents）错开，离得最远。</li>
+<li>基团很大时会互相「撞（bump）」，甚至卡住旋转，这叫<b>空间位阻（steric hindrance / steric strain）</b>：没直接成键的基团靠太近，决定了分子能取什么结构。</li>
+</ul>
+<p>命名（nomenclature）词头（prefix）：1 meth（甲）· 2 eth（乙）· 3 prop（丙）· 4 but（丁）· 5 pent（戊）· 6 hex（己）· 7 hept（庚）· 8 oct（辛）。后缀（suffix）：烷 -ane，烯 -ene，炔 -yne。</p>
+</div>
+
+<div class="card"><h2>3. 环烷烃（cycloalkane，p.155–156）</h2>
+<ul>
+<li>成环时多 1 根 C–C 键、少 2 个 H → <b>CₙH₂ₙ</b>（丁烷 butane C₄H₁₀ → 环丁烷 cyclobutane C₄H₈）。</li>
+<li><b>环丁烷（cyclobutane）</b>：理想 sp³ 键角（bond angle）109.5°，但正方形（square）只有约 90° → <b>角张力（angle strain）</b>，轨道重叠差（poor overlap）→ 比较活泼（reactive）。</li>
+<li><b>环己烷（cyclohexane）C₆H₁₂</b>：最稳定的是<b>椅式构象（chair conformation）</b>，同时避开角张力和空间位阻（每条 C–C 都是交错式 staggered）。<b>平面六边形（flat hexagon）不可能</b>：那要 120°，不适合 sp³。</li>
+</ul></div>
+
+<div class="card"><h2>4. 异构体（isomers，p.156–158）</h2>
+<table><tr><th>类型（type）</th><th>特点</th><th>例子</th></tr>
+<tr><td><b>结构异构（constitutional / structural isomer）</b></td><td>分子式（molecular formula）相同，原子<b>连接方式（connectivity）不同</b>；物理、化学性质（properties）都不同</td><td>正丁烷（n-butane）vs 异丁烷（isobutane，2-甲基丙烷 2-methylpropane，CH₃CH(CH₃)CH₃）；C₄H₁₀ 有 2 种，C₅H₁₂ 有 3 种；邻/间/对（ortho/meta/para）二甲苯</td></tr>
+<tr><td><b>旋光异构（optical isomer，对映体 enantiomer）</b></td><td>连接顺序相同，互为<b>镜像（mirror image）但不能重合（non-superimposable）</b>。唯一的物理差别：把<b>平面偏振光（plane-polarized light）</b>往相反方向转</td><td>手性碳（chiral carbon / chiral center）：连 <b>4 个不同基团</b>（CWXYZ），如 CHFClBr</td></tr>
+<tr><td><b>顺反异构 / 几何异构（cis/trans，geometric isomer）</b></td><td>属于立体异构（stereoisomer），但不是镜像。因为 <b>C=C 不能转</b>：一转两个 p_z 就互相垂直（orthogonal），π 键断。环（ring）也不能转</td><td>2-丁烯（2-butene）：cis（顺）= 两个 CH₃ 在同侧（same side / adjacent），trans（反）= 两侧（opposite）。条件：双键两头的 C <b>各连两个不同基团</b>，所以 1-丁烯（1-butene）没有顺反</td></tr></table>
+</div>
+
+<div class="card"><h2>5. 烯烃（alkene）、炔烃（alkyne）、多重键（multiple bonds，p.157–159）</h2>
+<ul>
+<li>烯烃（alkene，后缀 -ene）CₙH₂ₙ：C=C 的 C 是 <b>sp²</b>，1 σ + 1 π，平面（planar），120°。</li>
+<li>炔烃（alkyne，后缀 -yne）CₙH₂ₙ₋₂：C≡C 的 C 是 <b>sp</b>，1 σ + 2 π，直线形（linear）。</li>
+<li>丙二烯（allene）H₂C=C=CH₂：中间的 C 是 <b>sp</b>（2 个电子域 steric number = 2），两头的 C 是 sp²。两根双键挤在同一个 C 上（累积双键 cumulated），<b>不是共轭（not conjugated）</b>。</li>
+</ul></div>
+
+<div class="card"><h2>6. 共轭（conjugation）：1,3-丁二烯（1,3-butadiene，p.159–160, 162）</h2>
+<p><b>共轭 = 单键、双键交替排列（alternating single and double bonds）。</b>它就是 CH14 学的离域 π（delocalized π）的链状版本。</p>
+<ul>
+<li>H₂C=CH–CH=CH₂：4 个 C 都是 sp²，各剩 1 个 p_z、各带 1 个电子 → <b>4 个 π 分子轨道（π MO）、4 个 π 电子</b>。</li>
+<li>能量从低到高：π₁（0 个节点 node）、π₂（1 个）、π₃∗（2 个）、π₄∗（3 个）。<b>节点越多，能量越高</b>。π₁、π₂ 是成键（bonding），π₃∗、π₄∗ 是反键（antibonding）。</li>
+<li>填电子：π₁ ↑↓，π₂ ↑↓ → <b>HOMO（最高占据轨道）= π₂，LUMO（最低未占轨道）= π₃∗</b>。</li>
+<li>π₂ 在 C1–C2、C3–C4 之间成键，C2–C3 之间是节点 → <b>两头的键更强</b>，和路易斯结构（Lewis structure）一致。</li>
+<li><b>C2–C3 虽然画成单键，但不能自由旋转（no free rotation）</b>：π₁ 铺满 4 个 C，C2–C3 之间也有 π 重叠。所以丁二烯是平面的（planar / flat）。</li>
+</ul></div>
+
+<div class="card"><h2>7. 芳香性（aromaticity）：苯（benzene，p.160–164）</h2>
+<ul>
+<li><b>芳香烃（aromatic hydrocarbon）= 环状（cyclic）+ 共轭（conjugated）</b>。π 电子离域（delocalized）在整个环上，比预期更稳定（more stable）。苯的六边形里画一个圈（circle），代表 6 个离域 π 电子；两个凯库勒式（Kekulé structures）是共振结构（resonance structures）。</li>
+<li>每个 C 都是 sp²。6 个 C 共 24 个价电子（valence electrons）：<b>18 个在 σ 键</b>（每个 C 出 3 个），<b>6 个在 p_z</b>。</li>
+<li>6 个 p_z → <b>3 个成键 MO</b>（π₁；π₂ 和 π₃ 简并 degenerate）+ <b>3 个反键 MO</b>（π₄∗ 和 π₅∗ 简并；π₆∗）。</li>
+<li>6 个电子正好填满 3 个成键 MO：<b>HOMO = π₂/π₃，LUMO = π₄∗/π₅∗</b>。π 键级（bond order）= (6 − 0)/2 = <b>3</b>，平分到 6 根 C–C 上，每根 1.5。</li>
+<li>链状的 1,3,5-己三烯（1,3,5-hexatriene）也有 6 个 π 电子，但<b>没有共振（no resonance）</b>，所以没有苯稳定。</li>
+<li>二取代苯（disubstituted benzene）：<b>邻位 ortho（1,2）</b>、<b>间位 meta（1,3）</b>、<b>对位 para（1,4）</b>，互为结构异构体（structural isomers）。C₆H₅– 叫苯基（phenyl），取代过的环叫芳基（aryl）。</li>
+</ul></div>
+
+<div class="card"><h2>8. 官能团（functional groups，p.164–167）</h2>
+<p>把烃上的 H 换成别的基团，就得到不同的性质（properties）和反应位点（reactive sites）。N、O、卤素这些不是 C、H 的原子叫杂原子（heteroatoms）。</p>
+<table><tr><th>官能团</th><th>结构</th><th>要点</th></tr>
+<tr><td>卤代烃（halide / halohydrocarbon）</td><td>R–X</td><td>C–X 键更极性（polar）、更长（longer）、更弱（weaker），所以更活泼。会断成两个自由基（radicals）：R–X → R· + X·</td></tr>
+<tr><td>醇（alcohol，后缀 -ol）</td><td>R–OH</td><td>按 –OH 所在的 C 连 1 / 2 / 3 个 C，分成伯醇（1°, primary）、仲醇（2°, secondary）、叔醇（3°, tertiary）。O–H 较极性，可以当弱酸（weak acid / proton donor），比烃更溶于水（water soluble）</td></tr>
+<tr><td>酚（phenol）</td><td>苯环–OH</td><td>比醇<b>更酸（more acidic）</b>：失去 H⁺ 后，负电荷（negative charge）能通过共振离域到环上</td></tr>
+<tr><td>醚（ether）</td><td>R–O–R</td><td>2 R–OH → R–O–R + H₂O，这是缩合（condensation）。醚没有 O–H，在水中溶解度（solubility）小得多</td></tr>
+<tr><td>醛（aldehyde，后缀 -al）</td><td>R–CHO</td><td rowspan="3">三者都有羰基（carbonyl）C=O，其中 C 带 δ+、O 带 δ−，可以由醇氧化（oxidation of an alcohol）得到。<br>羰基 C 上有 H → 醛；连两个烃基 → 酮；连一个 –OH → 羧酸</td></tr>
+<tr><td>酮（ketone，后缀 -one）</td><td>R–CO–R′</td></tr>
+<tr><td>羧酸（carboxylic acid，后缀 -oic acid）</td><td>R–COOH</td></tr>
+<tr><td>酯（ester，后缀 -oate）</td><td>R–COOR′</td><td>羧酸 + 醇 → 酯 + H₂O，例：丁酸甲酯（methyl butanoate）</td></tr>
+<tr><td>胺（amine）</td><td>R–NH₂</td><td>是<b>碱（base / proton acceptor）</b>：N 的孤对（lone pair）接受 H⁺，变成铵离子（ammonium）R–NH₃⁺，此时 N 是 sp³。也分 1°/2°/3°。苯胺（aniline）是苯环上的胺</td></tr>
+<tr><td>酰胺（amide）</td><td>R–CO–NH–R′</td><td>羧酸 + 胺 → 酰胺 + H₂O。机理（mechanism）：N 的孤对进攻（attacks）带 δ+ 的羰基 C</td></tr></table>
+</div>
+
+<div class="card"><h2>9. 聚合物（polymers，p.168–173）</h2>
+<ul>
+<li>聚合物是由很多<b>单体（monomer）</b>共价连接（covalently linked）而成的重复单元（repeating units），属于大分子（macromolecule）。尺度 10²–10³ Å，普通分子只有 1–10 Å。分成合成的（synthetic）和生物的（biological）两类。</li>
+<li><b>均聚物（homopolymer）</b>：单体全都相同。<b>共聚物（copolymer）</b>有五种排法：
+  <ul>
+  <li>交替（alternating）：ABAB</li>
+  <li>无规（random）</li>
+  <li>接枝（grafted）：支链挂在主链上</li>
+  <li>嵌段（block）：AAA-BBB-CCC</li>
+  <li>交联（crosslinked）：连成网状</li>
+  </ul></li>
+<li>立体规整性（tacticity）看 R 基在主链（backbone）哪一侧：同侧叫<b>等规（isotactic）</b>，交替两侧叫<b>间规（syndiotactic）</b>，随机叫<b>无规（atactic）</b>。</li>
+<li>结构影响性质：无规线团（random coil）<b>柔软（flexible）</b>，结晶区（crystallites）<b>坚硬（rigid）</b>。刚度（stiffness）随温度（temperature）变化：低温是玻璃态（glassy region），过了熔点（melting temperature）<b>Tm</b> 进入液态区（liquid region），链变无序（disordered），刚度下降。</li>
+</ul>
+<table><tr><th></th><th>加成聚合（radical addition）</th><th>缩合聚合（condensation）</th></tr>
+<tr><td>例子</td><td>聚乙烯（polyethylene）</td><td>尼龙-6,6（nylon 6,6，聚酰胺 polyamide）</td></tr>
+<tr><td>过程</td><td>O₂ 或过氧化物（peroxides）产生 RO· 自由基，打开 C=C。三步：引发（initiation）→ 增长（propagation）→ 终止（termination）。条件约 2000 atm、200 °C</td><td>己二酸（dicarboxylic acid）HOOC(CH₂)₄COOH + 己二胺（diamine）H₂N(CH₂)₆NH₂ → 酰胺键（amide link）</td></tr>
+<tr><td>掉不掉小分子</td><td>不掉</td><td>每连一次掉一个小分子（small molecule），如 H₂O、NH₃、HCl、CO₂</td></tr></table>
+<p>半箭头（half arrow / fishhook）表示 <b>1 个电子</b>移动，全箭头（full arrow）表示一对电子移动。尼龙链之间靠 <b>C=O···H–N 氢键（hydrogen bond）</b>结成片层（sheet）。单个氢键是弱的静电作用（electrostatic），很多个加起来就很结实（robust）。</p>
+</div>
+
+<div class="card"><h2>10. 天然聚合物（natural polymers，p.174–180）</h2>
+<table><tr><th></th><th>单体（monomer）</th><th>连接键（linkage）</th><th>要点</th></tr>
+<tr><td><b>蛋白质（protein）</b></td><td>氨基酸（amino acid），有 20 种 R 基</td><td>酰胺键（amide bond，也叫肽键 peptide bond）</td><td>α-C 是<b>手性的（chiral）</b>，生物里的氨基酸都是同一种手性（handedness），记作 <b>L</b>。二级结构（secondary structure）有三种：<br>• β-折叠（β-sheet）：像尼龙，靠氢键连成片<br>• <b>α-螺旋（α-helix）</b>：右手螺旋（right-handed），所以是手性的<br>• 无规卷曲（random coil）</td></tr>
+<tr><td><b>碳水化合物（carbohydrate）</b></td><td>单糖（monosaccharide），如 D-葡萄糖（D-glucose）</td><td>醚键（ether linkage，也叫糖苷键 glycoside link）</td><td>葡萄糖会成环（cyclization）。α 型的 –OH 朝下（down），通过 C1–O–C4 连接，形成直链淀粉（amylose），它是淀粉（starch）的主要成分</td></tr>
+<tr><td><b>核酸（nucleic acids：DNA / RNA）</b></td><td>磷酸（phosphate）+ 核糖（ribose）+ 碱基（nucleic base，4 种，如胞嘧啶 cytosine）</td><td>磷酸–糖之间是 P–O–C，糖–碱基之间是 C–N–C</td><td>结构是糖–磷酸骨架（sugar–phosphate backbone），形成右手螺旋（right-handed helix）。两条链靠<b>碱基之间的氢键（H-bonding between bases）</b>配成双螺旋（double helix）</td></tr></table>
+</div>
+
+<h2 style="margin:28px 0 8px">第三部分 · CH19：过渡金属与配位化学（transition metals &amp; coordination chemistry）</h2>
+
+
+<div class="card"><h2>考前 1 分钟速记（cheat sheet）</h2>
+<table>
+<tr><th>考点</th><th>一句话</th></tr>
+<tr><td>d 电子数（d electron count）</td><td><b>族序数 − 氧化态</b>（group number − oxidation state）。过渡金属离子先丢 s 电子。例：Fe²⁺ = 8 − 2 = d⁶</td></tr>
+<tr><td>配位数（coordination number, CN）</td><td>数<b>给体原子</b>（donor atoms），不是数配体。en 算 2</td></tr>
+<tr><td>几何（geometry）</td><td>CN 2 直线（linear）；CN 4 四面体（tetrahedral）或平面正方形（square planar，d⁸）；CN 6 八面体（octahedral）</td></tr>
+<tr><td>八面体分裂（octahedral splitting）</td><td>e_g（d_z²、d_x²−y²）每个 +3/5 Δₒ；t₂g（d_xy、d_xz、d_yz）每个 −2/5 Δₒ</td></tr>
+<tr><td>CFSE</td><td>= (#e_g)(3/5)Δₒ − (#t₂g)(2/5)Δₒ，<b>注意负号</b></td></tr>
+<tr><td>高/低自旋（high / low spin）</td><td>只有 d⁴–d⁷ 要选。Δₒ &gt; P → 低自旋（配对，未成对少）；Δₒ &lt; P → 高自旋</td></tr>
+<tr><td>磁性（magnetism）</td><td>有未成对电子 → 顺磁（paramagnetic）；全配对 → 抗磁（diamagnetic）</td></tr>
+<tr><td>颜色（color）</td><td>Δₒ = hc/λ：Δₒ 大 → λ 短。看到的是吸收色的<b>互补色</b>（complementary color）</td></tr>
+<tr><td>光谱化学序列（spectrochemical series）</td><td>I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; NO₂⁻ &lt; CN⁻ &lt; CO（卤素 &lt; O &lt; N &lt; C）</td></tr>
+<tr><td>四面体（tetrahedral）</td><td>反过来：e 低、t₂ 高；Δt ≈ 4/9 Δₒ → <b>永远高自旋</b></td></tr>
+<tr><td>杂化（VBT hybridization）</td><td>直线 sp；四面体 sp³；平面正方形 dsp²；八面体 d²sp³ / sp³d²</td></tr>
+<tr><td>配体场（ligand field）</td><td>π 给体（π donor，卤素）推高 t₂g → Δₒ 小；π 受体（π acceptor，CO、CN⁻）拉低 t₂g → Δₒ 大</td></tr>
+</table></div>
+
+<div class="card"><h2>1. 氧化态与 d 电子数（oxidation state &amp; d count，p.181–185）</h2>
+<p><b>算氧化态的步骤：</b></p>
+<table><tr><th>步骤</th><th>例：K₃[Fe(CN)₆]</th></tr>
+<tr><td>① 用括号外的反离子（counterion）定出括号的总电荷</td><td>3 个 K⁺ → 括号 = 3−</td></tr>
+<tr><td>② 减去带电配体的电荷（中性配体 NH₃、H₂O、en、CO 算 0）</td><td>6 个 CN⁻ = −6</td></tr>
+<tr><td>③ 解出金属</td><td>Fe + (−6) = −3 → Fe = <b>+3</b></td></tr>
+<tr><td>④ d 电子数 = 族序数 − 氧化态</td><td>Fe 在第 8 族：8 − 3 = <b>d⁵</b></td></tr></table>
+<p><b>为什么族序数 − 电荷就行：</b>族序数数的是稀有气体内核（noble gas core）外面的 s + d 电子。离子先丢 s 电子，剩下的都在 d 上。例：Ni = [Ar] 4s² 3d⁸（10 个）→ Ni²⁺ = [Ar] 3d⁸。</p>
+<p><b>⚠️ 别混淆：</b>括号的总电荷（complex charge）≠ 金属的氧化态。[Co(NH₃)₅Cl]²⁺ 括号是 2+，但 Co 是 +3（因为 Cl⁻ 贡献 −1）。</p>
+<p><b>「第几行」：</b>第 4 周期（3d）= 过渡金属第 1 行（first row）；第 5 周期（4d，如 Pd、Rh、Ru）= 第 2 行；第 6 周期（5d，如 Pt、Au、Ir）= 第 3 行。第 2、3 行的 Δ 大。第 2 行和第 3 行同族原子半径几乎一样，这叫镧系收缩（lanthanide contraction）。</p>
+</div>
+
+<div class="card"><h2>2. 配合物基础（coordination compounds，p.186–187）</h2>
+<table><tr><th>概念</th><th>要点</th></tr>
+<tr><td>配体（ligand）</td><td><b>路易斯碱（Lewis base）</b>，给出一对电子</td></tr>
+<tr><td>金属（metal）</td><td><b>路易斯酸（Lewis acid）</b>，接受电子对</td></tr>
+<tr><td>配位键（coordinate covalent / dative bond）</td><td>两个电子都来自配体</td></tr>
+<tr><td>单齿（monodentate）</td><td>1 个给体原子：NH₃、H₂O、Cl⁻、CN⁻、CO</td></tr>
+<tr><td>双齿（bidentate）</td><td>2 个给体原子：乙二胺（ethylenediamine, en）H₂N–CH₂–CH₂–NH₂、草酸根（oxalate, ox²⁻）</td></tr>
+<tr><td>六齿（hexadentate）</td><td>EDTA⁴⁻：6 个给体原子</td></tr>
+<tr><td>螯合物（chelate）</td><td>多齿配体（polydentate）像钳子一样夹住金属</td></tr></table>
+<p><b>配位数（CN）：</b>[Co(en)₃]³⁺ 有 3 个配体，但 CN = 3 × 2 = <b>6</b>。</p>
+</div>
+
+<div class="card"><h2>3. 命名（nomenclature）</h2>
+<table><tr><th>规则</th><th>例子</th></tr>
+<tr><td>阳离子在前，阴离子在后（cation first）</td><td>[Co(NH₃)₆]Cl₃ → hexaamminecobalt(III) chloride</td></tr>
+<tr><td>配体按<b>字母顺序</b>（alphabetical），前缀 di/tri/tetra/penta/hexa 不算字母</td><td>ammine（a）在 chloro（c）前面：pentaamminechlorocobalt(III)</td></tr>
+<tr><td>阴离子配体以 -o 结尾</td><td>Cl⁻ chloro，CN⁻ cyano，OH⁻ hydroxo，Br⁻ bromo，NO₂⁻ nitro</td></tr>
+<tr><td>中性配体特殊名</td><td>NH₃ <b>ammine</b>（两个 m），H₂O <b>aqua</b>，CO carbonyl</td></tr>
+<tr><td>金属氧化态用罗马数字（Roman numeral）</td><td>cobalt(III)</td></tr>
+<tr><td><b>配离子是阴离子</b>（anionic complex）→ 金属加 <b>-ate</b></td><td>K₃[Fe(CN)₆] → potassium hexacyanoferrate(III)；Fe → ferrate，Cu → cuprate，Co → cobaltate，Pt → platinate</td></tr>
+<tr><td>配体名里已有数字时用 bis/tris</td><td>[Co(en)₃]³⁺ → tris(ethylenediamine)cobalt(III)</td></tr></table>
+<p>⚠️ <b>Co = cobalt（钴），Cr = chromium（铬）</b>。数量前缀是 <b>di</b>，不是 bi。</p>
+</div>
+
+<div class="card"><h2>4. 异构（isomerism，p.188–190）</h2>
+<p><b>结构异构（structural isomers）：</b>原子连法不同</p>
+<table><tr><th>类型</th><th>怎么看</th><th>例子</th></tr>
+<tr><td>电离异构（ionization）</td><td>括号里和括号外的阴离子互换</td><td>[Co(NH₃)₅Br]SO₄ vs [Co(NH₃)₅SO₄]Br</td></tr>
+<tr><td>水合异构（hydrate）</td><td>H₂O 在括号里还是外面</td><td>[Cr(H₂O)₆]Cl₃ vs [Cr(H₂O)₅Cl]Cl₂·H₂O</td></tr>
+<tr><td>配位异构（coordination）</td><td>两个配离子之间交换配体或金属</td><td>[Co(NH₃)₆][Cr(CN)₆] vs [Cr(NH₃)₆][Co(CN)₆]</td></tr>
+<tr><td>键合异构（linkage）</td><td>两可配体（ambidentate）换一端去连</td><td>NO₂⁻（N 连：nitro）vs ONO⁻（O 连：nitrito）；SCN⁻ vs NCS⁻</td></tr></table>
+<p><b>立体异构（stereoisomers）：</b>连法相同，空间排布不同</p>
+<table><tr><th>类型</th><th>出现在</th><th>数目</th></tr>
+<tr><td>顺/反（cis / trans）</td><td>八面体 MA₄B₂；平面正方形 MA₂B₂（如顺铂 cisplatin）</td><td>2</td></tr>
+<tr><td>—</td><td><b>四面体没有顺反</b>（4 个顶点两两相邻）</td><td>0</td></tr>
+<tr><td>面式/经式（fac / mer）</td><td>八面体 MA₃B₃。fac：3 个 A 在一个面上；mer：3 个 A 在一条“经线”上，有一对 A 成 180°</td><td>2</td></tr>
+<tr><td>旋光（optical）</td><td>和镜像不能重合（non-superimposable），比如 [Co(en)₃]³⁺</td><td>一对对映体（enantiomers）</td></tr></table>
+<p><b>[Co(en)₂Cl₂]⁺ 一共 3 个立体异构：</b>trans（有对称面，非手性）+ cis 的 Δ 和 Λ 一对对映体。</p>
+</div>
+
+<div class="card"><h2>5. 晶体场分裂与 CFSE（crystal field splitting，p.193–196）</h2>
+<p>八面体里 6 个配体在 x、y、z 轴上。<b>指向轴的</b> d_z²、d_x²−y²（e_g）被推高；<b>夹在轴之间的</b> d_xy、d_xz、d_yz（t₂g）能量降低。</p>
+<table><tr><th>组</th><th>轨道个数</th><th>每个电子的能量</th></tr>
+<tr><td>e_g</td><td>2</td><td><b>+3/5 Δₒ</b></td></tr>
+<tr><td>t₂g</td><td>3</td><td><b>−2/5 Δₒ</b></td></tr></table>
+<p>重心不变（barycenter）：2 × (+3/5) + 3 × (−2/5) = 0。记法：个数少的那组动得多。</p>
+<p><b>CFSE = (#e_g)(3/5)Δₒ − (#t₂g)(2/5)Δₒ</b></p>
+<table><tr><th>例子</th><th>排布</th><th>CFSE</th></tr>
+<tr><td>Ti³⁺ d¹</td><td>t₂g¹</td><td>−2/5 Δₒ</td></tr>
+<tr><td>Cr³⁺ d³</td><td>t₂g³</td><td>−6/5 Δₒ</td></tr>
+<tr><td>Fe²⁺ d⁶ 高自旋</td><td>t₂g⁴ e_g²</td><td>−2/5 Δₒ</td></tr>
+<tr><td>Fe²⁺ d⁶ 低自旋</td><td>t₂g⁶</td><td>−12/5 Δₒ</td></tr>
+<tr><td>d⁵ 高自旋 / d¹⁰</td><td>t₂g³ e_g² / t₂g⁶ e_g⁴</td><td>0</td></tr></table>
+</div>
+
+<div class="card"><h2>6. 高/低自旋与磁性（high / low spin &amp; magnetism，p.196–197）</h2>
+<p>d⁴ 的第 4 个电子：<b>配对</b>（付成对能 pairing energy P）还是<b>往上跳</b>（付 Δₒ）？哪个便宜走哪条。</p>
+<table><tr><th></th><th>条件</th><th>配体</th><th>结果</th></tr>
+<tr><td><b>低自旋（low spin）</b></td><td>Δₒ &gt; P</td><td>强场（strong field）：CN⁻、CO、NO₂⁻、en</td><td>先填满 t₂g，未成对电子<b>少</b></td></tr>
+<tr><td><b>高自旋（high spin）</b></td><td>Δₒ &lt; P</td><td>弱场（weak field）：卤素、H₂O</td><td>5 个轨道先各放 1 个，未成对电子<b>多</b></td></tr></table>
+<p>⚠️ 「高/低」说的是<b>未成对电子（自旋）多少</b>，和 Δₒ 正好反过来：Δₒ 大 → 低自旋。</p>
+<p>只有 <b>d⁴–d⁷</b> 需要分高低。<b>第 2、3 行</b>金属（Rh、Pd、Pt、Ir…）Δ 大，几乎永远低自旋。P 对同一个金属离子基本固定，Δₒ 随配体变。</p>
+<table><tr><th>d⁶ 例子</th><th>排布</th><th>未成对</th><th>磁性</th></tr>
+<tr><td>[CoF₆]³⁻、[Fe(H₂O)₆]²⁺（弱场，高自旋）</td><td>t₂g⁴ e_g²</td><td>4</td><td>顺磁（paramagnetic）</td></tr>
+<tr><td>[Co(NH₃)₆]³⁺、[Fe(CN)₆]⁴⁻（强场，低自旋）</td><td>t₂g⁶</td><td>0</td><td>抗磁（diamagnetic）</td></tr></table>
+<p><b>做题流程：</b>算 d 电子 → 看配体强弱 / 第几行 → 画箭头 → 数未成对电子 → 判断磁性。</p>
+</div>
+
+<div class="card"><h2>7. 颜色与光谱化学序列（color &amp; spectrochemical series，p.197–198）</h2>
+<p>t₂g 的电子吸收一个光子（photon）跳到 e_g，光子能量 = Δₒ：</p>
+<p style="text-align:center"><b>Δₒ = hν = hc / λ</b>（一个光子；乘以 N_A 得到 kJ/mol）</p>
+<p>Δₒ 大 → 吸收波长 λ 短；Δₒ 小 → λ 长。<b>看到的颜色是吸收色的互补色</b>（complementary color）：</p>
+<table><tr><th>吸收</th><th>看到</th></tr>
+<tr><td>红（red）</td><td>绿（green）</td></tr>
+<tr><td>橙（orange）</td><td>蓝（blue）</td></tr>
+<tr><td>黄（yellow）</td><td>紫（violet）</td></tr></table>
+<p>d⁰ 和 d¹⁰ 没有 d–d 跃迁（d–d transition），一般无色（colorless），比如 Zn²⁺、Sc³⁺。</p>
+<p><b>光谱化学序列（spectrochemical series）：</b></p>
+<p style="text-align:center">I⁻ &lt; Br⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; H₂O &lt; NH₃ &lt; en &lt; NO₂⁻ &lt; CN⁻ &lt; CO</p>
+<p>← 弱场，Δₒ 小，高自旋 ｜ 强场，Δₒ 大，低自旋 →　口诀：<b>卤素 &lt; O &lt; N &lt; C</b></p>
+<p>Δₒ 还随<b>金属氧化态升高</b>而变大（Co³⁺ &gt; Co²⁺），随<b>行数增加</b>而变大（第 1 行 &lt; 第 2 行 &lt; 第 3 行）。</p>
+</div>
+
+<div class="card"><h2>8. 四面体、平面正方形与杂化（tetrahedral, square planar, VBT，p.191–192、198–199）</h2>
+<table><tr><th>几何</th><th>分裂</th><th>要点</th></tr>
+<tr><td>四面体（tetrahedral）</td><td><b>e 低（d_z²、d_x²−y²），t₂ 高（d_xy、d_xz、d_yz）</b>，和八面体相反</td><td>Δt ≈ 4/9 Δₒ，太小 → <b>永远高自旋</b>。先填 e。例：[CoCl₄]²⁻ d⁷ = e⁴ t₂³，3 个未成对</td></tr>
+<tr><td>平面正方形（square planar）</td><td>d_x²−y² 单独在最上面，离下面 4 个很远</td><td>d⁸ 正好填满下面 4 个 → 抗磁。Ni²⁺（强场）、Pd²⁺、Pt²⁺、Au³⁺</td></tr></table>
+<p><b>四配位怎么判断：</b>d¹⁰（Zn²⁺、Cd²⁺、Cu⁺、Ag⁺）→ 四面体；d⁸ + 第 2/3 行或强场 → 平面正方形；d⁸ 且抗磁 → 平面正方形，顺磁 → 四面体。</p>
+<table><tr><th>CN</th><th>几何</th><th>杂化（hybridization）</th></tr>
+<tr><td>2</td><td>直线</td><td>sp</td></tr>
+<tr><td>4</td><td>四面体</td><td>sp³</td></tr>
+<tr><td>4</td><td>平面正方形</td><td>dsp²（用 d_x²−y²）</td></tr>
+<tr><td>6</td><td>八面体</td><td>d²sp³ 或 sp³d²</td></tr></table>
+<p>杂化轨道数 = 配位数。d¹⁰ 没有空 d 轨道，不能做 dsp²。</p>
+</div>
+
+<div class="card"><h2>9. 配体场理论（ligand field theory，p.200–201）</h2>
+<p>σ 键：所有配体都有，把 e_g 推高，给出基础的 Δₒ。π 作用改变 <b>t₂g</b> 的高度：</p>
+<table><tr><th>类型</th><th>配体</th><th>机理</th><th>结果</th></tr>
+<tr><td>π 给体（π donor）</td><td>I⁻、Br⁻、Cl⁻、F⁻、OH⁻、H₂O（讲义 p.172：「like Cl⁻ or H₂O」）</td><td>满的 p 轨道把电子推向 t₂g</td><td>t₂g ↑ → <b>Δₒ 小</b> → 弱场</td></tr>
+<tr><td>只有 σ（σ only）</td><td>NH₃、en</td><td>无明显 π 作用</td><td>Δₒ 中等</td></tr>
+<tr><td>π 受体（π acceptor）</td><td>CO、CN⁻</td><td>空的 π* 接走 t₂g 的电子（反馈键 back-bonding）</td><td>t₂g ↓ → <b>Δₒ 大</b> → 强场</td></tr></table>
+<p>这就是光谱化学序列的原因：<b>π 给体 &lt; 只有 σ &lt; π 受体</b>。</p>
+</div>
+</div>
+
+<script>
+// answer = index of the correct option (0 = A). Explanations never cite letters,
+// because the 错题本 view shuffles option order.
+const Q = [
+  {"id": "e3g_1", "topic": "★ 样卷补充 · CH14", "stem": "Na₂ 由 Na_A 和 Na_B 形成。简单价键波函数（VB wavefunction）是：", "options": ["Ψ = C₁[1s_A(1)3s_B(2) − 3s_A(2)3s_B(1)]", "Ψ = C₁[3s_A(1)3s_B(2) − 3s_A(2)3s_B(1)]", "Ψ = C₁[1s_A(1)1s_B(2) + 1s_A(2)1s_B(1)]", "Ψ = C₁[3s_A(1)3s_B(2) + 3s_A(2)3s_B(1)]", "Ψ = C₁[1s_A(1)3s_B(2) + 1s_A(2)3s_B(1)]"], "answer": 3, "explain": "成键用的是<b>价层</b>轨道：Na 是 [Ne]3s¹，所以用 3s。两个电子交换位置的两项相加（+）才是成键。", "num": 1},
+  {"id": "e3g_2", "topic": "★ 样卷补充 · CH14", "stem": "H₂ 的价键波函数中，电子标号 (1)、(2) 和轨道 φ_A、φ_B 的含义是：", "options": ["两项必须相减才成键", "电子 1 只能在 A 上", "φ 用的是 2s 轨道", "只写一项 φ_A(1)φ_B(2) 就够了", "两个电子可以互换，所以要写 φ_A(1)φ_B(2) 和 φ_A(2)φ_B(1) 两项相加"], "answer": 4, "explain": "电子无法区分，所以「电子 1 在 A、电子 2 在 B」和「电子 2 在 A、电子 1 在 B」都要算。H 的价层轨道是 1s。", "num": 2},
+  {"id": "e3g_3", "topic": "★ 样卷补充 · CH14", "stem": "按简单价键理论（不激发、不杂化，只看基态电子排布），下列哪个<b>不能</b>和 C 成键？", "options": ["BC", "CN", "BeC", "C₂", "LiC"], "answer": 2, "explain": "成键需要基态有未成对电子。Be 是 1s²2s²，没有未成对电子。Li 2s¹、B 2p¹、C 2p²、N 2p³ 都有。", "num": 3},
+  {"id": "e3g_4", "topic": "★ 样卷补充 · CH14", "stem": "乙烯酮（ketene）H₂C=C=O 中的键是：", "options": ["4 根 σ 键和 1 根 π 键", "4 根 σ 键和 2 根 π 键", "3 根 σ 键和 2 根 π 键", "5 根 σ 键", "5 根 π 键"], "answer": 1, "explain": "σ：2 根 C–H + 1 根 C–C + 1 根 C–O = 4。两根双键各有 1 根 π → 2。", "num": 4},
+  {"id": "e3g_5", "topic": "★ 样卷补充 · CH14", "stem": "苯（benzene）中碳原子成键的「价键 + 分子轨道」综合描述是：", "options": ["每两个相邻 C 之间 1 根 σ(Csp²–Csp²)，再加离域在 6 个 C 上的 3 个（占据的）π MO", "每两个 C 之间 1 根 σ(Csp³–Csp³) 加 1 个 π MO", "每两个 C 之间 2 根 σ(Csp³–Csp³) 加 1 个 π MO", "每两个 C 之间 3 根 σ(C2p–C2p)", "每两个 C 之间 1 根 σ(Csp²–Csp²) 加 2 个 π MO"], "answer": 0, "explain": "C 都是 sp²：σ 骨架用 sp²（定域，VBT）；6 个 p_z 组成 6 个 π MO，6 个 π 电子填满 3 个成键 π MO（离域，MO 理论）。", "num": 5},
+  {"id": "e3g_6", "topic": "★ 样卷补充 · CH14", "stem": "SO₃ 中 S 用哪种杂化轨道成键？", "options": ["d²sp³", "dsp²", "sp", "sp³", "sp²"], "answer": 4, "explain": "S 连 3 个 O，没有孤对 → 3 个电子域 → sp²，平面三角形。", "num": 6},
+  {"id": "e3g_7", "topic": "★ 样卷补充 · CH14", "stem": "下列哪一对分子的中心原子杂化方式相同？", "options": ["H₂O 和 O₃", "HCN 和 CO₂", "BeCl₂ 和 BCl₃", "HOCl 和 ClF₃", "都不相同"], "answer": 1, "explain": "HCN 的 C：2 个域 → sp；CO₂ 的 C：2 个域 → sp。HOCl 的 O 是 sp³、ClF₃ 的 Cl 是 dsp³；H₂O sp³、O₃ sp²；BeCl₂ sp、BCl₃ sp²。", "num": 7},
+  {"id": "e3g_8", "topic": "★ 样卷补充 · CH14", "stem": "NO₂（二氧化氮，中性分子）中每根 N–O 的平均键级是：", "options": ["1.33", "3", "1", "1.5", "2"], "answer": 3, "explain": "N 两边各一个 O，π 键在两根 N–O 之间共振：1 + 1/2 = 1.5。", "num": 8},
+  {"id": "e3g_9", "topic": "★ 样卷补充 · CH21", "stem": "CH₃CH₂CH(CH₂CH₃)CH(CH₃)CH₂CH₂CH₃ 的系统名（IUPAC name）是：", "options": ["4-methyl-5-ethylheptane", "1,1-diethyl-2-methylpentane", "3-ethyl-4-methylheptane", "4-ethyl-3-methylheptane", "3-ethyl-4-methyloctane"], "answer": 2, "explain": "最长链 7 个 C → heptane。从左编号：ethyl 在 3、methyl 在 4 → {3,4}；从右编号是 {4,5}，更大。字母顺序 ethyl 在 methyl 前。", "num": 9},
+  {"id": "e3g_10", "topic": "★ 样卷补充 · CH21", "stem": "CH₃CH₂CH(CH₃)CH(CH₂CH₃)CH₂CH₂CH₃ 的系统名是：", "options": ["4-ethyl-3-methylheptane", "2,3-diethylhexane", "4,5-diethyldecane", "4-propyl-3-methylhexane", "3-methyl-4-ethylheptane"], "answer": 0, "explain": "最长链 7 个 C。从左：methyl 3、ethyl 4 → {3,4}，比从右的 {4,5} 小。字母顺序 ethyl 写在前：4-ethyl-3-methylheptane。", "num": 10},
+  {"id": "e3g_11", "topic": "★ 样卷补充 · CH21", "stem": "CH₃CH(CH₃)CH₂CH₃ 的系统名是：", "options": ["1,1-dimethylpropane", "pentane", "2-methylbutane", "isopentane-2", "3-methylbutane"], "answer": 2, "explain": "最长链 4 个 C → butane。编号从靠近支链的一端：methyl 在 2。不要写 3-methyl（位号要最小）。", "num": 11},
+  {"id": "e3g_12", "topic": "★ 样卷补充 · CH21", "stem": "IUPAC 命名中，多个不同的取代基按什么顺序写？", "options": ["按字母顺序（alphabetical），di/tri 等前缀不算", "按位号从小到大", "随便写", "按位号从大到小", "按取代基大小"], "answer": 0, "explain": "例如 ethyl（e）写在 methyl（m）前；2,2-dimethyl 的 dimethyl 按 m 排序。", "num": 12},
+  {"id": "e3g_13", "topic": "★ 样卷补充 · CH21", "stem": "C₄H₁₀ 有几个结构异构体（structural isomers）？", "options": ["4", "5", "3", "1", "2"], "answer": 4, "explain": "butane（直链）和 2-methylpropane（isobutane）。", "num": 13},
+  {"id": "e3g_14", "topic": "★ 样卷补充 · CH21", "stem": "C₅H₁₂ 有几个结构异构体？", "options": ["1", "2", "5", "3", "4"], "answer": 3, "explain": "pentane、2-methylbutane、2,2-dimethylpropane。", "num": 14},
+  {"id": "e3g_15", "topic": "★ 样卷补充 · CH21", "stem": "下列哪个烷烃和 2,2,4-trimethylpentane 互为异构体？", "options": ["propane", "octane", "pentane", "hexane", "heptane"], "answer": 1, "explain": "2,2,4-三甲基戊烷：主链 5 个 C + 3 个 methyl = 8 个 C → C₈H₁₈。异构体分子式相同 → octane（辛烷）。", "num": 15},
+  {"id": "e3g_16", "topic": "★ 样卷补充 · CH21", "stem": "芳香烃 C₆H₄BrCl 有几个异构体？", "options": ["4", "3", "6", "1", "2"], "answer": 1, "explain": "苯环上两个取代基：ortho（1,2）、meta（1,3）、para（1,4）。", "num": 16},
+  {"id": "e3g_17", "topic": "★ 样卷补充 · CH21", "stem": "下列哪个说法是<b>错误</b>的？", "options": ["顺反异构体是立体异构体", "对映体（enantiomers）是立体异构体", "几何异构体是立体异构体", "结构异构体（structural isomers）是立体异构体", "光学异构体是立体异构体"], "answer": 3, "explain": "结构异构体是<b>连接方式</b>不同；立体异构体（stereoisomers）连接方式相同，只是空间排布不同（顺反 / 几何、光学 / 对映）。", "num": 17},
+  {"id": "e3g_18", "topic": "★ 样卷补充 · CH21", "stem": "2-丁醇（2-butanol）CH₃CH(OH)CH₂CH₃ 有几个手性碳？", "options": ["4", "2", "0", "3", "1"], "answer": 4, "explain": "C2 连着 H、OH、CH₃、CH₂CH₃，四个不同 → 手性。其他 C 都至少连 2 个 H。", "num": 18},
+  {"id": "e3g_19", "topic": "★ 样卷补充 · CH21", "stem": "2-bromo-3-chlorobutane CH₃CHBrCHClCH₃ 有几个手性碳？", "options": ["2", "3", "1", "0", "4"], "answer": 0, "explain": "C2：H、Br、CH₃、CHClCH₃ 四个不同；C3：H、Cl、CH₃、CHBrCH₃ 四个不同。两端的 CH₃ 不是。", "num": 19},
+  {"id": "e3g_20", "topic": "★ 样卷补充 · CH21", "stem": "核酮糖（ribulose）是酮戊糖：CH₂OH–C(=O)–CH(OH)–CH(OH)–CH₂OH。有几个手性碳？", "options": ["0", "4", "2", "1", "3"], "answer": 2, "explain": "两端的 CH₂OH 有 2 个 H，不是；C=O 的 C 是 sp²，不是；中间两个 CH(OH) 各连 4 个不同基团 → 2 个。", "num": 20},
+  {"id": "e3g_21", "topic": "★ 样卷补充 · CH21", "stem": "开链葡萄糖（glucose，醛己糖）CHO–(CHOH)₄–CH₂OH 有几个手性碳？", "options": ["4", "3", "5", "2", "6"], "answer": 0, "explain": "CHO（sp²）和 CH₂OH（2 个 H）不是；中间 4 个 CHOH 都是。", "num": 21},
+  {"id": "e3g_22", "topic": "★ 样卷补充 · CH21", "stem": "在费歇尔投影式（Fischer projection）里：", "options": ["每条线代表一个双键", "交叉点代表 O 原子", "每个十字交叉点代表一个 C；横线上的基团指向你，竖线上的指向纸后", "它只能画环状分子", "横线指向纸后，竖线指向你"], "answer": 2, "explain": "费歇尔投影式把碳链竖着画，适合看糖的手性碳：数交叉点，再看每个交叉点是否连了 4 个不同基团。", "num": 22},
+  {"id": "e3g_23", "topic": "★ 样卷补充 · CH21", "stem": "丙烯（propene）CH₂=CH–CH₃ 中，<b>一定</b>在同一平面的原子有几个？", "options": ["5", "4", "9", "3", "6"], "answer": 4, "explain": "C=C 的两个 sp² C + 它们上面的 3 个 H + 直接连在 sp² C 上的 CH₃ 的 C = 6。CH₃ 上的 H 可以转动，不一定在平面里。", "num": 23},
+  {"id": "e3g_24", "topic": "★ 样卷补充 · CH21", "stem": "数共平面原子时最容易漏掉的是：", "options": ["sp³ 碳上的 H", "连在 sp² 碳上的隐含氢（implied H）", "孤对电子", "π 电子", "环外的 CH₃ 上的 H"], "answer": 1, "explain": "折线式（skeletal formula）不画 H。连续 sp² 体系上直接连着的所有原子（包括隐含 H）都在同一个平面。样卷的 ionone 题大多数人错在这里。", "num": 24},
+  {"id": "e3g_25", "topic": "★ 样卷补充 · CH21", "stem": "下面空格应填：_______ 因为绕单键旋转而能量不同。", "options": ["结构异构体", "立体异构体", "光学异构体", "构象（conformations）", "几何异构体"], "answer": 3, "explain": "绕 σ 单键旋转得到的不同形状叫构象，能量不同，但可以互相转换，不算异构体。", "num": 25},
+  {"id": "e3g_26", "topic": "★ 样卷补充 · CH21", "stem": "下列哪种键<b>不能</b>自由旋转（hindered rotation）？", "options": ["CH₃ 上的 C–H 键", "环外连接的 C–C 单键", "C=C 双键和环里的 C–C 键", "链状烷烃的 C–C 单键", "C–O 单键（醇）"], "answer": 2, "explain": "旋转双键会破坏 π 键的肩并肩重叠；环里的键被环锁住。其他单键都可以自由旋转。", "num": 26},
+  {"id": "e3g_27", "topic": "★ 样卷补充 · CH21", "stem": "乙二醇（ethylene glycol）HOCH₂CH₂OH 和二元羧酸 HOOC–R–COOH 缩合，得到的聚合物通过什么键连接？", "options": ["氢键", "醚键 –O–", "C=C 双键（加成聚合）", "酰胺键 –C(=O)–NH–", "酯键 –C(=O)–O–（聚酯 polyester），每连一次掉一个 H₂O"], "answer": 4, "explain": "醇 + 羧酸 → 酯（缩合，掉 H₂O）。两头都有官能团，所以能连成长链。", "num": 27},
+  {"id": "e3g_28", "topic": "★ 样卷补充 · CH21", "stem": "某塑料的结构是 [–CCl₂–CH₂–CCl₂–CH₂–]ₙ，由加成聚合（addition polymerization）得到。单体是：", "options": ["Cl₂C–CH₂", "CCl₂=CH₂", "CCl₂", "CCl=CH", "Cl₂C=CH₂=CCl₂"], "answer": 1, "explain": "加成聚合打开 C=C，不掉小分子：重复单元 –CCl₂–CH₂– 对应单体 CCl₂=CH₂（偏二氯乙烯 vinylidene chloride）。", "num": 28},
+  {"id": "e3g_29", "topic": "★ 样卷补充 · CH21", "stem": "下列哪个结构单元<b>不</b>存在于核酸（nucleic acid）中？", "options": ["磷酸基（phosphate）", "五元环", "有机碱基（organic base）", "肽键（peptide bond）", "核糖（ribose）"], "answer": 3, "explain": "核酸 = 磷酸 + 核糖（五元环）+ 碱基。肽键（酰胺键）是蛋白质的。", "num": 29},
+  {"id": "e3g_30", "topic": "★ 样卷补充 · CH21", "stem": "CH₂=CH–NO₂（硝基乙烯 nitroethylene）的 π 体系用了几个 p 轨道？", "options": ["5", "6", "2", "3", "4"], "answer": 0, "explain": "2 个 C、N、2 个 O 都是 sp²，各出 1 个 p 轨道。画共振式：硝基的两个 O 都参与 π 键。", "num": 30},
+  {"id": "e3g_31", "topic": "★ 样卷补充 · CH21", "stem": "（可能不考）2-丙醇 (CH₃)₂CHOH 被 KMnO₄ 氧化的产物是：", "options": ["丙醛", "二甲醚", "丙酮（acetone，CH₃COCH₃）", "2-丙醇", "丙酸"], "answer": 2, "explain": "仲醇（secondary alcohol）氧化成酮（ketone）。伯醇（primary）氧化成醛再到羧酸。", "num": 31},
+  {"id": "e3g_32", "topic": "★ 样卷补充 · CH19", "stem": "只考虑 σ 键的八面体 ML₆ 分子轨道图中，一共有几个分子轨道（MO）？", "options": ["15", "6", "9", "18", "12"], "answer": 0, "explain": "金属 9 个价轨道（5 个 nd + 1 个 (n+1)s + 3 个 (n+1)p）+ 6 个配体轨道 = 15 个 MO（LCAO：轨道数守恒）。", "num": 32},
+  {"id": "e3g_33", "topic": "★ 样卷补充 · CH19", "stem": "在 σ-only 的八面体 MO 图中，t₂g 和 e_g* 分别是：", "options": ["两者都是非键", "t₂g 是反键，e_g* 是非键", "两者都是成键", "t₂g 是非键（nonbonding），e_g* 是反键（antibonding）", "t₂g 是成键，e_g* 是非键"], "answer": 3, "explain": "t₂g（d_xy、d_xz、d_yz）不指向配体，和配体的 σ 轨道没有重叠 → 非键，完全是金属轨道。e_g 和配体重叠 → 形成成键和反键 e_g*。两者之间是 Δₒ。", "num": 33},
+  {"id": "e3g_34", "topic": "★ 样卷补充 · CH19", "stem": "按 σ-only 八面体 MO 图，金属周围总电子数（electron count）为多少时配合物最稳定？", "options": ["10", "12", "6", "9", "18"], "answer": 4, "explain": "6 个成键 MO + 3 个非键 t₂g = 9 个轨道，填满需要 18 个电子。这就是 18 电子规则（18-electron rule）。", "num": 34},
+  {"id": "e3g_35", "topic": "★ 样卷补充 · CH19", "stem": "Cr(CO)₆ 的总电子数是：", "options": ["24", "18", "6", "10", "12"], "answer": 1, "explain": "Cr 是第 6 族，零价，6 个价电子；每个 CO 给 2 个电子，6 × 2 = 12。合计 18，非常稳定。", "num": 35},
+  {"id": "e3g_36", "topic": "★ 样卷补充 · CH19", "stem": "在 σ-only 八面体 MO 图中，配体的 6 对电子填在哪里？", "options": ["最低的 6 个成键 MO（σ_s、σ_p、σ_d）", "反键 manifold", "t₂g", "e_g*", "不进入 MO"], "answer": 0, "explain": "讲义 p.171：成键 MO 全部由配体电子对填满；金属自己的 d 电子再去填 t₂g 和 e_g*，和 CFT 的结果一样。", "num": 36},
+  {"id": "e3g_37", "topic": "★ 样卷补充 · CH19", "stem": "H₂ 以「侧向（side-on）」方式和金属结合，同时有 σ 给电子和 π 反馈键。π 反馈键用的是哪两个轨道？", "options": ["H₂ 的 σ* 和金属的 d_z²", "H₂ 的 σ 和金属的 d_xz", "H₂ 的 π* 和金属的 d_xz", "H₂ 的 σ* 和金属的 d_xz", "H₂ 的 π* 和金属的 d_xy"], "answer": 3, "explain": "H₂ 只有 σ 和 σ*，没有 π*。σ* 中间有节面（+ | −），只有同样「一正一负」两瓣朝向 H₂ 的 d_xz 能对上相位。d_z² 对 σ* 的重叠会抵消。", "num": 37},
+  {"id": "e3g_38", "topic": "★ 样卷补充 · CH19", "stem": "下列金属中，哪个的 M–M 键最强（熔点最高）？", "options": ["Zr", "Pd", "Mo", "Cd", "Ag"], "answer": 2, "explain": "M–M 键在 d 区中间（第 5–6 族）最强：成键 MO 填满、反键还没开始填。Mo 在第 6 族。Pd、Ag、Cd 已经在填反键。", "num": 38},
+  {"id": "e3g_39", "topic": "★ 样卷补充 · CH19", "stem": "下列哪个元素熔点最高？", "options": ["Os", "Ni", "Ti", "Nb", "W"], "answer": 4, "explain": "W（第 6 族、第 3 行）：位于 d 区中间，而且 5d 轨道大、重叠好，所以熔点最高的金属是 W。", "num": 39},
+  {"id": "e3g_40", "topic": "★ 样卷补充 · CH19", "stem": "过渡金属能达到的最高氧化态（maximum oxidation state）中，最高的是：", "options": ["Ti 的 +6", "Os 的 +8（如 OsO₄）", "Ni 的 +8", "Zn 的 +4", "Cu 的 +7"], "answer": 1, "explain": "最高氧化态 = 族序数（把 s + d 电子全给出去），一直到第 8 族的 Os +8。之后 d 电子被核抓得太紧，最高氧化态下降。", "num": 40},
+  {"id": "e3g_41", "topic": "★ 样卷补充 · CH19", "stem": "按老师的写法，平面正方形配合物的杂化方式是：", "options": ["spd²", "sp³d", "sp²d²", "spd", "sp²d"], "answer": 4, "explain": "就是 dsp²：1 个 d + 1 个 s + 2 个 p = 4 个杂化轨道。老师写成 sp²d，看到要认出来。", "num": 41},
+  {"id": "e3g_42", "topic": "★ 样卷补充 · CH19", "stem": "按价键理论，[Mn(H₂O)₆]²⁺ 的 6 个 aqua 配体占据什么杂化轨道？", "options": ["dsp³", "dsp²", "sp²", "d²sp³", "sp³"], "answer": 3, "explain": "6 配位八面体需要 6 个杂化轨道 → d²sp³（这是样卷的标准答案）。", "num": 42},
+  {"id": "e3g_43", "topic": "★ 样卷补充 · CH19", "stem": "下列哪个离子化合物的水溶液<b>不</b>应该有颜色？", "options": ["CuCl₂", "FeCl₃", "CuCl", "CoCl₂", "FeCl₂"], "answer": 2, "explain": "CuCl 里是 Cu⁺：11 − 1 = d¹⁰，没有 d–d 跃迁 → 无色。Cu²⁺ d⁹、Fe³⁺ d⁵、Fe²⁺ d⁶、Co²⁺ d⁷ 都有颜色。", "num": 43},
+  {"id": "e3g_44", "topic": "★ 样卷补充 · CH19", "stem": "下列哪个配合物吸收的可见光能量最高？", "options": ["[Co(H₂O)₆]³⁺", "[Co(en)₃]³⁺", "[CoI₆]³⁻", "[Co(NH₃)₆]³⁺", "[Co(OH)₆]³⁻"], "answer": 1, "explain": "同一个 Co³⁺，比配体：I⁻ < OH⁻ < H₂O < NH₃ < en。en 的 Δₒ 最大 → 吸收的光子能量最高。", "num": 44},
+  {"id": "e3g_45", "topic": "★ 样卷补充 · CH19", "stem": "Mn³⁺ 在强八面体场中，最可能的未成对电子数和 CFSE 分别是：", "options": ["2，−8/5 Δₒ", "4，−3/5 Δₒ", "4，+3/5 Δₒ", "2，−3/5 Δₒ", "4，−8/5 Δₒ"], "answer": 0, "explain": "Mn³⁺：7 − 3 = d⁴。强场 → 低自旋 t₂g⁴：1 对 + 2 个单 → 2 个未成对。CFSE = −4 × 2/5 = −8/5 Δₒ。", "num": 45},
+  {"id": "e3g_46", "topic": "★ 样卷补充 · CH19", "stem": "下列哪些变化会使八面体配合物的 Δₒ 增大？ (I) 配体从 Cl⁻ 换成 NH₃ (II) 提高金属氧化态 (III) 配体从只有 σ 换成 π 给体", "options": ["只有 I", "I、II 和 III", "II 和 III", "I 和 II", "只有 II"], "answer": 3, "explain": "I：NH₃ 在 Cl⁻ 右边 → 增大。II：氧化态越高 Δₒ 越大。III：π 给体把 t₂g 推高 → Δₒ <b>减小</b>。", "num": 46},
+  {"id": "e3g_47", "topic": "★ 样卷补充 · CH19", "stem": "下列哪个离子中，金属是 3d⁷？", "options": ["[CoCl₄]²⁻", "[Co(NH₃)₄Cl₂]⁺", "[Co(NH₃)₅Cl]²⁺", "[Mn(H₂O)₆]²⁺", "[NiCl₄]²⁻"], "answer": 0, "explain": "[CoCl₄]²⁻：Co + (−4) = −2 → Co²⁺ = 9 − 2 = d⁷。另外两个 Co 配合物是 Co³⁺ d⁶；Mn²⁺ d⁵；Ni²⁺ d⁸。", "num": 47},
+  {"id": "e3g_48", "topic": "★ 样卷补充 · CH19", "stem": "pentaamminehydroxovanadium(II) 离子的化学式是：", "options": ["[V(NH₃)₅(OH)₅]³⁻", "[V(NH₃)₅(OH)]²⁺", "[V(NH₃)₅(OH)]⁺", "[V(NH₃)₅(OH)₅]²⁺", "[V(NH₃)(OH)₅]³⁻"], "answer": 2, "explain": "penta 是 5 个 NH₃（中性），hydroxo 是 1 个 OH⁻。电荷 = +2 − 1 = +1。", "num": 48},
+  {"id": "e3g_49", "topic": "★ 样卷补充 · CH19", "stem": "[Pt(NH₃)₂(H₂O)₂Cl₂]Cl₂ 中 Pt 的氧化态是：", "options": ["0", "+4", "+6", "−2", "+2"], "answer": 1, "explain": "括号外 2 个 Cl⁻ → 括号 2+。括号里 NH₃、H₂O 中性，2 个 Cl⁻ = −2：Pt − 2 = +2 → Pt = +4。", "num": 49},
+  {"id": "e3g_50", "topic": "★ 样卷补充 · CH19", "stem": "下列哪些属于结构（构造）异构（structural isomers）？ I 配位异构 II 键合异构 III 几何异构 IV 光学异构", "options": ["II 和 IV", "II 和 III", "I 和 III", "I、III 和 IV", "I 和 II"], "answer": 4, "explain": "配位异构、键合异构（还有电离、水合）是原子连接方式不同 → 结构异构。几何（顺反）和光学是立体异构。", "num": 50},
+  {"id": "e3g_51", "topic": "★ 样卷补充 · CH19", "stem": "[Co(en)₂Br₂]⁺ 的 cis 和 trans 异构体各有几个光学异构体（optical isomers）？", "options": ["cis 2 个，trans 1 个", "cis 2 个，trans 0 个", "都是 0 个", "cis 2 个，trans 2 个", "cis 0 个，trans 2 个"], "answer": 1, "explain": "cis 是手性的，有一对对映体（Δ 和 Λ）→ 2。trans 有对称面，不是手性的 → 0（没有光学异构）。", "num": 51},
+  {"id": "e3g_52", "topic": "★ 样卷补充 · CH19", "stem": "MA₂B₂ 型配合物（A、B 是两种单齿配体）的顺反异构：", "options": ["只有平面正方形才有", "都没有", "只有四面体才有", "四面体和平面正方形都有", "取决于 A 和 B 是什么"], "answer": 0, "explain": "四面体的 4 个顶点两两相邻，没有「对面」的位置 → 没有 cis/trans。平面正方形有相邻（cis）和相对（trans）。", "num": 52},
+  {"id": "e3g_53", "topic": "★ 样卷补充 · CH19", "stem": "四面体晶体场中，能量最高的 d 轨道（组）是：", "options": ["只有 d_z²", "只有 d_xy", "只有 d_x²−y²", "d_xy、d_xz、d_yz", "d_z²、d_x²−y²"], "answer": 3, "explain": "四面体的配体在轴之间，所以夹在轴之间的 t₂（d_xy、d_xz、d_yz）被推高，和八面体相反。", "num": 53},
+  {"id": "e3g_54", "topic": "★ 样卷补充 · CH19", "stem": "下列哪个化合物有光学活性（optical activity）？", "options": ["[Co(NH₃)₄Cl₂]Cl", "[Co(NH₃)₆]Cl₃", "Na₂[CoCl₄]", "Cr(CO)₆", "[Co(en)₃]Cl₃"], "answer": 4, "explain": "[Co(en)₃]³⁺ 像三叶螺旋桨，左旋和右旋不能重合 → 手性 → 有光学活性。其他都有对称面。", "num": 54},
+  {"id": "q4_1", "topic": "CH14 · 杂化判断（hybridization）", "num": 55, "stem": "CH₄ 中 C 的杂化方式（hybridization）是：", "options": ["sp", "sp²", "没有杂化", "dsp³", "sp³"], "answer": 4, "explain": "C 连 4 个 H，没有孤对（lone pair），电子域数（steric number）= 4 → sp³，四面体（tetrahedral），109.5°。"},
+  {"id": "q4_2", "topic": "CH14 · 杂化判断（hybridization）", "num": 56, "stem": "BF₃ 中 B 的杂化方式是：", "options": ["sp²", "sp³", "sp", "dsp³", "d²sp³"], "answer": 0, "explain": "B 连 3 个 F，没有孤对（B 只有 6 个电子，不满八隅体），电子域数 = 3 → sp²，平面三角形（trigonal planar），120°。"},
+  {"id": "q4_3", "topic": "CH14 · 杂化判断（hybridization）", "num": 57, "stem": "BeCl₂ 中 Be 的杂化方式是：", "options": ["sp³", "sp", "dsp³", "sp²", "没有杂化"], "answer": 1, "explain": "Be 连 2 个 Cl，没有孤对，电子域数 = 2 → sp，直线形（linear），180°。"},
+  {"id": "q4_4", "topic": "CH14 · 杂化判断（hybridization）", "num": 58, "stem": "NH₄⁺ 中 N 的杂化方式是：", "options": ["sp", "sp³", "sp²", "dsp³", "d²sp³"], "answer": 1, "explain": "N 连 4 个 H，没有孤对，电子域数 = 4 → sp³。和 CH₄ 一样是正四面体。"},
+  {"id": "q4_5", "topic": "CH14 · 杂化判断（hybridization）", "num": 59, "stem": "甲醛（formaldehyde，H₂C=O）中 O 的杂化方式是：", "options": ["sp³", "sp", "dsp³", "没有杂化", "sp²"], "answer": 4, "explain": "双键 O 只连 1 个原子（C），有 2 对孤对：1 + 2 = 3 → sp²。它剩 1 个 p 用来和 C 形成 C=O 的 π 键。"},
+  {"id": "q4_6", "topic": "CH14 · 杂化判断（hybridization）", "num": 60, "stem": "乙腈（acetonitrile，CH₃–C≡N）中，两个 C 的杂化方式依次是（CH₃ 的 C，C≡N 的 C）：", "options": ["sp³，sp²", "sp²，sp", "sp，sp", "sp³，sp³", "sp³，sp"], "answer": 4, "explain": "CH₃ 的 C 连 4 个原子 → sp³。C≡N 的 C 连 CH₃ 和 N 两个原子（三键只算 1 个域），没有孤对 → sp，而且它参与 2 根 π 键，正好剩 2 个 p。"},
+  {"id": "q4_7", "topic": "CH14 · 杂化判断（hybridization）", "num": 61, "stem": "HCN 中 N 的杂化方式是：", "options": ["sp", "sp²", "sp³", "dsp³", "没有杂化"], "answer": 0, "explain": "N 连 1 个原子（C），有 1 对孤对：1 + 1 = 2 → sp。N 参与 C≡N 的 2 根 π 键，需要剩 2 个 p，只有 sp 才行。"},
+  {"id": "q4_8", "topic": "CH14 · 杂化判断（hybridization）", "num": 62, "stem": "丙酮（acetone，CH₃COCH₃）中，除 H 以外的原子，有几个是 sp² 杂化的？", "options": ["0", "2", "3", "1", "4"], "answer": 1, "explain": "中间 C=O 的 C（连 3 个原子）是 sp²，双键 O（1 个原子 + 2 对孤对）也是 sp²，共 2 个。两个 CH₃ 的 C 都是 sp³。"},
+  {"id": "q4_9", "topic": "CH14 · 杂化判断（hybridization）", "num": 63, "stem": "下列哪个分子的中心原子是 sp² 杂化？", "options": ["CH₄", "CO₂", "H₂O", "SO₂", "NH₃"], "answer": 3, "explain": "SO₂：S 连 2 个 O，还有 1 对孤对，2 + 1 = 3 → sp²。CO₂ 的 C 是 2 个域 → sp；CH₄、H₂O、NH₃ 都是 4 个域 → sp³。容易错：SO₂ 别忘了 S 上的孤对。"},
+  {"id": "q4_10", "topic": "CH14 · 杂化判断（hybridization）", "num": 64, "stem": "下列哪个物种的中心原子是 sp 杂化？", "options": ["H₂O", "O₃", "NO₂⁻", "CO₂", "SO₂"], "answer": 3, "explain": "CO₂ 的 C 连 2 个 O，没有孤对 → 2 个域 → sp。O₃、NO₂⁻、SO₂ 的中心原子都有 1 对孤对 → 3 个域 → sp²；H₂O 是 sp³。"},
+  {"id": "q4_11", "topic": "CH14 · 杂化判断（hybridization）", "num": 65, "stem": "H₂O 中 O 是 sp³ 杂化，但 H–O–H 键角是 104.5°，比 109.5° 小。原因是：", "options": ["O 实际上是 sp² 杂化", "H 原子太小", "键角只由 H 原子之间的吸引决定", "O–H 键是 π 键", "孤对占的空间更大，把两根 O–H 键往一起挤"], "answer": 4, "explain": "O 有 2 对孤对。孤对只被一个原子核拉着，比成键电子对更\"胖\"，把两根键往一起挤，所以键角小于 109.5°。NH₃（1 对孤对）是 107°，介于两者之间。"},
+  {"id": "q4_12", "topic": "CH14 · σ / π 键计数", "num": 66, "stem": "乙炔（acetylene，HC≡CH）中有几根 σ 键、几根 π 键？", "options": ["2 σ，3 π", "3 σ，2 π", "3 σ，3 π", "5 σ，0 π", "2 σ，2 π"], "answer": 1, "explain": "两根 C–H 各 1 σ；C≡C 三键 = 1 σ + 2 π。合计 3 σ、2 π。"},
+  {"id": "q4_13", "topic": "CH14 · σ / π 键计数", "num": 67, "stem": "乙烯（ethylene，H₂C=CH₂）中有几根 σ 键、几根 π 键？", "options": ["4 σ，2 π", "6 σ，0 π", "4 σ，1 π", "5 σ，2 π", "5 σ，1 π"], "answer": 4, "explain": "四根 C–H 各 1 σ；C=C 双键 = 1 σ + 1 π。合计 5 σ、1 π。"},
+  {"id": "q4_14", "topic": "CH14 · σ / π 键计数", "num": 68, "stem": "醋酸（acetic acid，CH₃COOH）中有几根 σ 键、几根 π 键？", "options": ["7 σ，1 π", "8 σ，1 π", "6 σ，2 π", "7 σ，2 π", "6 σ，1 π"], "answer": 0, "explain": "σ：3 根 C–H + C–C + C=O 里的 1 σ + C–O + O–H = 7。π：只有 C=O 里有 1 根。"},
+  {"id": "q4_15", "topic": "CH14 · σ / π 键计数", "num": 69, "stem": "用 VBT 描述 N₂（:N≡N:），两个 N 之间有：", "options": ["3 根 σ 键", "2 σ + 1 π", "1 σ + 2 π", "3 根 π 键", "1 σ + 1 π"], "answer": 2, "explain": "讲义第 123 页：沿键轴头对头的 2p_z 形成 1 根 σ（σ framework），垂直于键轴的 2p_x、2p_y 各自肩并肩形成 π_x、π_y。和 Lewis 结构的三键一致。"},
+  {"id": "q4_16", "topic": "CH14 · σ / π 键计数", "num": 70, "stem": "丙烯腈（acrylonitrile，CH₂=CH–C≡N）中有几根 σ 键、几根 π 键？", "options": ["5 σ，3 π", "6 σ，2 π", "7 σ，3 π", "6 σ，3 π", "6 σ，4 π"], "answer": 3, "explain": "σ：3 根 C–H + C=C 的 1 σ + C–C + C≡N 的 1 σ = 6。π：C=C 有 1 根，C≡N 有 2 根，共 3。"},
+  {"id": "q4_17", "topic": "CH14 · σ / π 键计数", "num": 71, "stem": "为什么单键（single bond）一定是 σ 键？", "options": ["单键的电子密度沿键轴对称分布（symmetric about the internuclear axis）", "单键只能由 s 轨道形成", "单键的电子在两个原子核的上方和下方", "单键不涉及电子", "单键是离域的"], "answer": 0, "explain": "σ 键的定义：电子密度集中在两核连线上，绕键轴旋转对称。两个原子之间的第一根键总是头对头重叠，所以是 σ；多出来的第二、三根才是肩并肩的 π。"},
+  {"id": "q4_18", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 72, "stem": "如果 C 不杂化（2s² 2p²），按原始 VBT 预测，C 和 H 会形成：", "options": ["CH₄，键角 109.5°", "CH₂，键角 90°", "CH₄，键角 90°", "CH₃，键角 120°", "CH₂，键角 180°"], "answer": 1, "explain": "C 只有 2 个落单电子（在两个 p 上）→ 只能成 2 根键 → CH₂。两个 p 轨道互相垂直 → 键角 90°。讲义第 124 页：\"VBT fails to predict the structure of CH₄\"。"},
+  {"id": "q4_19", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 73, "stem": "C 从 2s² 2p² 激发（promotion）到 2s¹ 2p³ 需要约 190 kJ/mol 的能量。为什么 C 还是要激发？", "options": ["激发不需要能量", "激发后电子更稳定", "激发后能多形成 2 根 C–H 键，每根放出约 400 kJ/mol，远多于激发的花费", "激发能让 C 变成离子", "激发后 C 的原子半径变小"], "answer": 2, "explain": "讲义第 125 页：激发花约 190 kJ/mol，但多出 2 个落单电子，可以多成 2 根 C–H 键，每根约 400 kJ/mol，能量\"赚回来了\"。"},
+  {"id": "q4_20", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 74, "stem": "1 个 s 轨道和 3 个 p 轨道杂化，会得到几个杂化轨道？", "options": ["1", "2", "3", "4", "8"], "answer": 3, "explain": "轨道数守恒（orbitals are conserved）：进去 4 个原子轨道，出来 4 个 sp³ 杂化轨道。"},
+  {"id": "q4_21", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 75, "stem": "sp 杂化轨道的能量和原来的 2s、2p 相比：", "options": ["比 2s 低", "比 2p 高", "介于 2s 和 2p 之间", "和 2s 完全一样", "和 2p 完全一样"], "answer": 2, "explain": "讲义第 126 页：杂化轨道比 s 稍高、比 p 稍低（slightly higher than s, slightly lower than p），因为它是 s 和 p 的混合。"},
+  {"id": "q4_22", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 76, "stem": "sp 杂化轨道 h₁ = (1/√2)[2s + 2p_z]。下列说法正确的是：", "options": ["h₁ 的大瓣指向 −z", "h₁ 和 h₂ = (1/√2)[2s − 2p_z] 夹角 90°", "h₁ 的大瓣指向 +z，h₁ 和 h₂ 夹角 180°", "1/√2 表示 h₁ 有 √2 个电子", "h₁ 是一个分子轨道（MO）"], "answer": 2, "explain": "s 到处为 +，p_z 在 +z 为 +：相加后 +z 那边增强、−z 那边抵消，大瓣朝 +z。h₂ 用减号，大瓣朝 −z，两者相反 → 180°（直线形）。1/√2 是归一化系数；杂化轨道是同一个原子的轨道组合，不是 MO。"},
+  {"id": "q4_23", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 77, "stem": "sp³ 杂化轨道写成 h = c(2s + 2p_x + 2p_y + 2p_z)。归一化系数（normalization coefficient）c 等于：", "options": ["1", "1/√2", "1/√3", "1/4", "1/2"], "answer": 4, "explain": "系数平方和要等于 1：一共 4 项，4c² = 1 → c = 1/2。讲义第 127 页写的就是 h = ½(2s ± 2p_x ± 2p_y ± 2p_z)。"},
+  {"id": "q4_24", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 78, "stem": "C 原子 sp² 杂化后，剩下那个没杂化的 p 轨道：", "options": ["和 3 个 sp² 在同一平面内", "垂直于 3 个 sp² 所在的平面", "和某个 sp² 重合", "会自动消失", "能量比 2s 还低"], "answer": 1, "explain": "3 个 sp² 在一个平面里互成 120°，剩下的 p 垂直于这个平面。它和相邻原子的 p 肩并肩形成 π 键。"},
+  {"id": "q4_25", "topic": "CH14 · 价键理论（VBT）与杂化轨道", "num": 79, "stem": "关于价键理论（VBT）和分子轨道理论（MO theory），正确的是：", "options": ["VBT 的键是定域的（localized），只属于两个原子；MO 分布在整个分子上（delocalized）", "VBT 的键分布在整个分子上", "MO 理论只能描述 σ 键", "VBT 能直接描述醋酸根的离域 π 键", "两种理论对 O₂ 磁性的预测相同"], "answer": 0, "explain": "VBT：一根键 = 2 个电子 + 2 个原子（定域）。MO：轨道属于整个分子（离域）。所以老师的做法是 σ 骨架用 VBT，离域 π 用 MO。O₂ 的顺磁性只有 MO 能解释。"},
+  {"id": "q4_26", "topic": "CH14 · 离域 π（delocalized π）", "num": 80, "stem": "醋酸根（acetate，CH₃COO⁻）中 O–C–O 的 3 个 p_z 组合，形成几个 π 分子轨道？", "options": ["1", "2", "3", "4", "6"], "answer": 2, "explain": "轨道数守恒：3 个 p_z（AO）→ 3 个 π MO：π（成键）、π_nb（非键）、π∗（反键）。"},
+  {"id": "q4_27", "topic": "CH14 · 离域 π（delocalized π）", "num": 81, "stem": "醋酸根的非键 π 轨道 π_nb 是哪种组合？", "options": ["p_z(O₁) + p_z(C) + p_z(O₂)", "p_z(O₁) − p_z(C) + p_z(O₂)", "p_z(C) 单独一个", "p_z(O₁) − p_z(O₂)，C 不参与", "p_z(O₁) + p_z(C)"], "answer": 3, "explain": "讲义第 130 页：π_nb = p_z(O₁) − p_z(O₂)。中间的 C 不参与，两个 O 隔得太远碰不到，所以既不成键也不反键。全同号的是 π（成键），正负交替的是 π∗（反键）。"},
+  {"id": "q4_28", "topic": "CH14 · 离域 π（delocalized π）", "num": 82, "stem": "醋酸根的 π 体系有 4 个 π 电子。它们填在哪些轨道上？", "options": ["π 和 π_nb 各 2 个", "π 4 个", "π_nb 和 π∗ 各 2 个", "π、π_nb、π∗ 各填一些", "π∗ 4 个"], "answer": 0, "explain": "每个 π MO 最多 2 个电子，从低往高填：π 填 2 个，π_nb 填 2 个，π∗ 空着。"},
+  {"id": "q4_29", "topic": "CH14 · 离域 π（delocalized π）", "num": 83, "stem": "醋酸根的最高占据分子轨道（HOMO）和最低未占分子轨道（LUMO）分别是：", "options": ["π 和 π_nb", "π∗ 和 π", "π_nb 和 π∗", "σ 和 π", "π 和 π∗"], "answer": 2, "explain": "4 个 π 电子填满 π 和 π_nb，所以 HOMO = π_nb，LUMO = 空着的 π∗。讲义第 129 页强调：HOMO/LUMO 常是 π 轨道，决定分子的化学性质（最容易失去或得到电子的地方）。"},
+  {"id": "q4_30", "topic": "CH14 · 离域 π（delocalized π）", "num": 84, "stem": "醋酸根中每根 C–O 键的平均键级（bond order）是：", "options": ["1", "4/3", "2", "1.5", "3"], "answer": 3, "explain": "讲义第 131 页：O–C–O 上的成键电子 = 2 根 σ（4 个）+ π 成键（2 个）= 6，非键不算，反键 0 → 总键级 6/2 = 3，分给 2 根 C–O → 1.5。与两个共振结构的平均一致。"},
+  {"id": "q4_31", "topic": "CH14 · 离域 π（delocalized π）", "num": 85, "stem": "硝酸根（nitrate，NO₃⁻）中每根 N–O 键的平均键级是：", "options": ["1", "4/3", "1.5", "2", "5/3"], "answer": 1, "explain": "任取一个共振结构：1 根 N=O + 2 根 N–O → 3 σ + 1 π = 4，分给 3 根键 → 4/3。"},
+  {"id": "q4_32", "topic": "CH14 · 离域 π（delocalized π）", "num": 86, "stem": "下列哪个物种有离域 π 键（delocalized π bonding）？", "options": ["CH₄", "H₂O", "C₂H₆", "O₃", "NH₃"], "answer": 3, "explain": "有共振结构（resonance）就有离域 π。O₃ 的中心 O 是 sp²，3 个 O 的 p_z 组合成 3 个 π MO，O–O 键级 1.5。其他几个都只有单键。"},
+  {"id": "q4_33", "topic": "CH14 · 离域 π（delocalized π）", "num": 87, "stem": "苯（benzene，C₆H₆）中，C 的杂化方式和 π 电子数分别是：", "options": ["sp³，6", "sp²，3", "sp，6", "sp²，12", "sp²，6"], "answer": 4, "explain": "每个 C 连 2 个 C + 1 个 H → sp²，各剩 1 个 p_z，每个 p_z 出 1 个电子 → 6 个 π 电子，正好填满 3 个成键 π MO。C–C 键级 1.5。"},
+  {"id": "q4_34", "topic": "CH14 · 离域 π（delocalized π）", "num": 88, "stem": "亚硝酸根（nitrite，NO₂⁻）中 N 的杂化方式和每根 N–O 的平均键级分别是：", "options": ["sp²，1.5", "sp³，1", "sp，2", "sp²，4/3", "sp³，1.5"], "answer": 0, "explain": "N 连 2 个 O，还有 1 对孤对 → 3 个域 → sp²。共振结构 O=N–O⁻：2 σ + 1 π = 3，分给 2 根键 → 1.5。"},
+  {"id": "q4_35", "topic": "CH14 · 离域 π（delocalized π）", "num": 89, "stem": "如果醋酸根的 π 体系再多 2 个电子，每根 C–O 的平均键级变成：", "options": ["2", "1.5", "1", "0.5", "不变"], "answer": 2, "explain": "多的 2 个电子进入反键 π∗。总键级 = (6 − 2)/2 = 2，分给 2 根 C–O → 1。"},
+  {"id": "q5_1", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 90, "stem": "下列哪一项<b>不是</b>碳能形成大量化合物的原因？", "options": ["C 能和自己连成链和环（catenation）", "C 是 4 价，能组合出单键、双键、三键", "C 原子小，轨道紧凑、重叠好，键强", "C 的电负性很大，所以 C–H 键是离子键", "C 和 H 的电负性接近（2.6 vs 2.2）"], "answer": 3, "explain": "讲义第 153 页的 4 个原因：成链、4 价、原子小（重叠好）、电负性居中。C 的电负性是 2.6，属于<b>居中</b>，和 H 的 2.2 接近，所以 C–H 是<b>共价键</b>、几乎不极性，不是离子键。"},
+  {"id": "q5_2", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 91, "stem": "按键长（bond length）从短到长排列：", "options": ["C–C < C=C < C≡C", "C≡C < C=C < C–C", "C=C < C≡C < C–C", "三者一样长", "C≡C < C–C < C=C"], "answer": 1, "explain": "讲义第 154 页：C≡C 1.20 Å，C=C 1.34 Å，C–C 1.54 Å。键越多 → 越短、越强（键能 809 > 612 > 345 kJ/mol）。"},
+  {"id": "q5_3", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 92, "stem": "C=C 的键能是 612 kJ/mol，比 2 × C–C（2 × 345 = 690）小。原因是：", "options": ["π 键比 σ 键弱：π 是肩并肩重叠，两核连线上没有电子密度", "C=C 比 C–C 长", "双键里的两根都是 π 键", "σ 键比 π 键弱", "C=C 中的 C 是 sp³ 杂化"], "answer": 0, "explain": "讲义第 154 页：双键 = 1 σ + 1 π。π 键是肩并肩（side-by-side）重叠，两核连线（internuclear axis）上没有电子密度，重叠比 σ 少，所以第二根键贡献的能量比第一根少。"},
+  {"id": "q5_4", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 93, "stem": "用键能表（C–C 345，C=C 612，C≡C 809 kJ/mol），C≡C 里的<b>第 3 根键</b>（第 2 根 π）大约贡献多少 kJ/mol？", "options": ["约 267", "约 345", "约 809", "约 197", "约 464"], "answer": 3, "explain": "第 3 根键 = C≡C − C=C = 809 − 612 = 197。第 2 根键（第 1 根 π）= 612 − 345 = 267。两根 π 都比 σ（345）弱。"},
+  {"id": "q5_5", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 94, "stem": "烷烃（alkane）的通式和其中 C 的杂化方式是：", "options": ["CₙH₂ₙ，C 都是 sp²", "CₙH₂ₙ₋₂，C 都是 sp", "CₙH₂ₙ₊₂，C 都是 sp³", "CₙHₙ，C 都是 sp²", "CₙH₂ₙ₊₂，C 都是 sp²"], "answer": 2, "explain": "烷烃只有单键，每个 C 连 4 个原子 → sp³，四面体，约 109.5°。直链烷烃通式 CₙH₂ₙ₊₂，比如丁烷 C₄H₁₀。"},
+  {"id": "q5_6", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 95, "stem": "下列分子式中，哪个可以是一个<b>链状炔烃</b>（alkyne，含 1 根 C≡C）？", "options": ["C₃H₈", "C₄H₆", "C₄H₈", "C₅H₁₂", "C₂H₄"], "answer": 1, "explain": "炔烃通式 CₙH₂ₙ₋₂：n = 4 时是 C₄H₆。C₃H₈、C₅H₁₂ 是烷烃（CₙH₂ₙ₊₂）；C₄H₈、C₂H₄ 符合 CₙH₂ₙ，是烯烃（或环烷烃）。"},
+  {"id": "q5_7", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 96, "stem": "乙烯（ethylene，H₂C=CH₂）的 H–C–H 键角和分子形状是：", "options": ["约 109.5°，四面体", "约 120°，6 个原子都在同一平面", "180°，直线形", "90°，平面", "约 120°，但两个 CH₂ 互相垂直"], "answer": 1, "explain": "C=C 的 C 是 sp²：3 个 sp² 在一个平面，约 120°。剩下的 p_z 要和对面的 p_z 肩并肩形成 π 键，必须平行，所以两个 CH₂ 在同一平面，整个分子是平的。"},
+  {"id": "q5_8", "topic": "CH21 · 碳与烃基础（hydrocarbons）", "num": 97, "stem": "丙二烯（allene，H₂C=C=CH₂）中，<b>中间</b>那个 C 的杂化方式是：", "options": ["sp²", "sp³", "dsp³", "sp", "不杂化"], "answer": 3, "explain": "讲义第 159 页：中间 C 连 2 个原子、没有孤对 → 2 个电子域 → sp。它剩 2 个 p，分别和左右两边形成 2 根 π 键（两根 π 互相垂直）。两头的 C 是 sp²。"},
+  {"id": "q5_9", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 98, "stem": "正丁烷（n-butane）的 C–C 单键能自由旋转（free rotation），原因是：", "options": ["σ 键绕键轴对称，转动时重叠程度不变，键不会断", "C–C 是 π 键", "C 是 sp² 杂化", "C–C 键很弱，转的时候断开再重新形成", "丁烷是平面分子"], "answer": 0, "explain": "讲义第 154 页：σ 键的电子密度沿两核连线、绕键轴对称，所以绕 C–C 轴转动对 σ 键没有影响（no effect on the σ bond）。"},
+  {"id": "q5_10", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 99, "stem": "讲义第 155 页说，丁烷的稳定构象（conformation）是交错式（staggered）。为什么？", "options": ["交错式里 C 是 sp² 杂化", "交错式里有 π 键", "交错式的 C–C 键更短", "相邻两个 C 上的基团错开、离得最远，互相「撞」得最少", "交错式里 H 原子之间形成了氢键"], "answer": 3, "explain": "交错式：从 C–C 轴看过去，前后两个 C 上的基团互相错开，彼此距离最远，空间位阻（steric hindrance）最小，能量最低。基团越大（不是 H），越可能连自由旋转都卡住。"},
+  {"id": "q5_11", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 100, "stem": "空间位阻（steric hindrance / steric strain）是指：", "options": ["两个原子之间的 π 键太弱", "键角偏离 120°", "分子中电子太多", "原子电负性差太大", "没有直接成键的基团靠得太近，互相「撞」，限制了分子能采取的结构"], "answer": 4, "explain": "讲义第 155 页的定义：fragments of molecules that are not bonded come close enough to \"bump\" into each other and dictate the type of structure possible。"},
+  {"id": "q5_12", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 101, "stem": "环丁烷（cyclobutane，C₄H₈）比较容易反应。原因是：", "options": ["它有 π 键", "C 是 sp 杂化", "C–C–C 键角约 90°，远小于 sp³ 理想的 109.5°，有角张力（angle strain），轨道重叠差", "它是平面六边形", "它没有 C–H 键"], "answer": 2, "explain": "讲义第 156 页：理想 sp³ 键角 109°，但「正方形」逼成约 90°，就有角张力（angle strain），轨道重叠不好（poor orbital overlap），所以活泼。"},
+  {"id": "q5_13", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 102, "stem": "环己烷（cyclohexane，C₆H₁₂）最稳定的构象是：", "options": ["平面六边形：键角 120°", "平面正方形", "所有 C 都是 sp²，所以是平的", "直链", "椅式（chair）：键角接近 109.5°，相邻 C 上的 H 交错"], "answer": 4, "explain": "讲义第 156 页：椅式同时避开了角张力（angle strain）和空间位阻（steric strain），每条 C–C 都是交错式。平面六边形要求 C–C–C = 120°，sp³ 的 C 不喜欢，所以不可能（improbable）。"},
+  {"id": "q5_14", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 103, "stem": "把丁烷 C₄H₁₀ 的两头连起来成环（环丁烷），分子式变成：", "options": ["C₄H₁₀", "C₄H₈", "C₄H₆", "C₄H₄", "C₄H₁₂"], "answer": 1, "explain": "讲义第 155 页：成环时多形成 1 根 C–C 键，相当于去掉 1 个 H₂（形式上），所以环烷烃通式是 CₙH₂ₙ：C₄H₈。"},
+  {"id": "q5_15", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 104, "stem": "2-甲基丙烷（2-methylpropane，又叫异丁烷 isobutane）的结构是：", "options": ["CH₃–CH₂–CH₂–CH₃", "CH₃–CH(CH₃)–CH₃", "CH₃–CH₂–CH(CH₃)–CH₃", "C(CH₃)₄", "CH₂=C(CH₃)–CH₃"], "answer": 1, "explain": "「丙烷」= 主链 3 个 C；「2-甲基」= 第 2 个 C 上挂一个 CH₃。分子式 C₄H₁₀，和正丁烷一样。CH₃CH₂CH(CH₃)CH₃ 是 2-甲基丁烷（C₅H₁₂）。"},
+  {"id": "q5_16", "topic": "CH21 · 烷烃与环烷烃（alkanes）", "num": 105, "stem": "烷烃命名的词头（prefix）：含 5 个 C 的直链烷烃叫：", "options": ["丁烷 butane", "戊烷 pentane", "己烷 hexane", "丙烷 propane", "庚烷 heptane"], "answer": 1, "explain": "1 meth-，2 eth-，3 prop-，4 but-，5 pent-，6 hex-，7 hept-，8 oct-。烷烃 -ane，烯烃 -ene，炔烃 -yne。"},
+  {"id": "q5_17", "topic": "CH21 · 异构体（isomers）", "num": 106, "stem": "正丁烷和异丁烷（2-甲基丙烷）的关系是：", "options": ["结构异构体（constitutional isomers）：分子式都是 C₄H₁₀，原子连接方式不同", "同一种分子", "旋光异构体（optical isomers）", "顺反异构体（cis/trans isomers）", "分子式不同，不是异构体"], "answer": 0, "explain": "讲义第 156 页：同样的分子式，原子连的顺序不同 → 结构异构体（constitutional / structural isomer），物理和化学性质都不同。"},
+  {"id": "q5_18", "topic": "CH21 · 异构体（isomers）", "num": 107, "stem": "戊烷 C₅H₁₂ 一共有几种结构异构体？", "options": ["3", "2", "4", "5", "1"], "answer": 0, "explain": "正戊烷 CH₃CH₂CH₂CH₂CH₃、2-甲基丁烷 CH₃CH(CH₃)CH₂CH₃、2,2-二甲基丙烷 C(CH₃)₄，共 3 种。（C₄H₁₀ 是 2 种。）"},
+  {"id": "q5_19", "topic": "CH21 · 异构体（isomers）", "num": 108, "stem": "一个碳是手性中心（chiral center）的条件是：", "options": ["连着 4 个相同的基团", "是 sp² 杂化", "连着 4 个<b>不同</b>的基团", "连着一个双键", "连着 2 个 H"], "answer": 2, "explain": "讲义第 157 页：C 连 W、X、Y、Z 四个不同的基团（CWXYZ），它的镜像就不能和自己重合（non-superimposable），这种 C 叫手性（chiral）碳。"},
+  {"id": "q5_20", "topic": "CH21 · 异构体（isomers）", "num": 109, "stem": "下列哪个分子含有手性碳？", "options": ["CH₂Cl₂", "CH₃CH₂CH₃", "CHFClBr", "CCl₄", "CH(CH₃)₃"], "answer": 2, "explain": "CHFClBr 的 C 连 H、F、Cl、Br，四个都不同 → 手性。其他的 C 上都至少有 2 个相同的基团。"},
+  {"id": "q5_21", "topic": "CH21 · 异构体（isomers）", "num": 110, "stem": "一对旋光异构体（optical isomers，也叫对映体 enantiomers）在物理性质上<b>唯一</b>的区别是：", "options": ["使平面偏振光（plane-polarized light）向相反方向旋转", "沸点不同", "颜色不同", "分子式不同", "一个导电一个不导电"], "answer": 0, "explain": "讲义第 157 页：原子连接顺序相同，只是互为镜像、不能重合。它们唯一的物理性质差别是把平面偏振光往相反方向转。"},
+  {"id": "q5_22", "topic": "CH21 · 异构体（isomers）", "num": 111, "stem": "2-丁烯（CH₃CH=CHCH₃）有顺式（cis）和反式（trans）两种，它们在室温下不会互相转变。原因是：", "options": ["C=C 里的 σ 键会断", "C 是 sp³ 杂化", "CH₃ 太大，撞到了 H", "绕 C=C 旋转时两个 p_z 会变成互相垂直（orthogonal），π 键就断了", "两种其实是同一种分子"], "answer": 3, "explain": "讲义第 158 页：C=C 不能自由旋转（free rotation does NOT occur），因为一转 π 键就断了（p_z 变正交，no π bond）。用光可以让它转（photochemically）。"},
+  {"id": "q5_23", "topic": "CH21 · 异构体（isomers）", "num": 112, "stem": "下列哪个分子存在顺反异构体（cis/trans isomers）？", "options": ["CH₂=CHCH₂CH₃（1-丁烯）", "CH₂=CH₂（乙烯）", "(CH₃)₂C=CH₂（2-甲基丙烯）", "CH₃CH=CHCH₃（2-丁烯）", "CH₃CH₂CH₂CH₃（丁烷）"], "answer": 3, "explain": "条件：有不能转的键（C=C 或环），并且双键<b>两头的 C 各连着两个不同的基团</b>。1-丁烯的一头是 =CH₂（两个 H 一样），没有顺反；2-甲基丙烯两头分别是两个 CH₃、两个 H，也没有。丁烷能自由转。"},
+  {"id": "q5_24", "topic": "CH21 · 异构体（isomers）", "num": 113, "stem": "顺式-2-丁烯（cis-2-butene）是指：", "options": ["两个 CH₃ 在双键的两侧", "两个 CH₃ 在双键的<b>同一侧</b>", "两个 H 在双键的两侧", "分子中没有双键", "两个 CH₃ 连在同一个 C 上"], "answer": 1, "explain": "讲义第 158 页：cis = 相邻（adjacent，同一侧）；trans = 对面（opposite）。环也能阻止旋转，所以环上的取代基也有 cis/trans。"},
+  {"id": "q5_25", "topic": "CH21 · 异构体（isomers）", "num": 114, "stem": "二甲苯中，两个 CH₃ 在苯环的 1 号位和 3 号位，这叫：", "options": ["邻位（ortho）", "对位（para）", "顺式（cis）", "间位（meta）", "反式（trans）"], "answer": 3, "explain": "讲义第 164 页：邻位 ortho = 1,2（挨着）；间位 meta = 1,3（隔一个）；对位 para = 1,4（正对面）。它们是结构异构体（structural isomers）。"},
+  {"id": "q5_26", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 115, "stem": "共轭（conjugation）是指：", "options": ["两根双键连在同一个 C 上", "分子里只有单键", "分子里有三键", "单键和双键交替排列（alternating single and double bonds）", "分子里有手性碳"], "answer": 3, "explain": "讲义第 159 页的定义。共轭的 C 都是 sp²，各剩 1 个 p_z 连成一排，π 电子就能离域（delocalized）。"},
+  {"id": "q5_27", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 116, "stem": "下列哪个分子含有共轭双键（conjugated double bonds）？", "options": ["CH₂=C=CH₂（丙二烯）", "CH₂=CH–CH₂–CH=CH₂（1,4-戊二烯）", "CH₃CH₂CH₃（丙烷）", "HC≡C–CH₃（丙炔）", "CH₂=CH–CH=CH₂（1,3-丁二烯）"], "answer": 4, "explain": "丁二烯：双、单、双交替 → 共轭。丙二烯是两根双键挤在同一个 C 上（不是交替）。1,4-戊二烯中间隔了一个 sp³ 的 CH₂，把 p_z 链切断了，不共轭。"},
+  {"id": "q5_28", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 117, "stem": "1,3-丁二烯（butadiene）的 π 体系有几个 π 分子轨道（π MO）、几个 π 电子？", "options": ["2 个 π MO，4 个 π 电子", "4 个 π MO，2 个 π 电子", "4 个 π MO，8 个 π 电子", "4 个 π MO，4 个 π 电子", "3 个 π MO，4 个 π 电子"], "answer": 3, "explain": "讲义第 159 页：4 个 C 都是 sp²，各剩 1 个 p_z、各带 1 个电子 → 4 个 p_z 组合成 4 个 π MO，填 4 个电子（π₁、π₂ 各 2 个）。"},
+  {"id": "q5_29", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 118, "stem": "丁二烯的 HOMO 和 LUMO 分别是：", "options": ["π₁ 和 π₂", "π₃∗ 和 π₄∗", "π₂ 和 π₃∗", "π₁ 和 π₄∗", "π₂ 和 π₄∗"], "answer": 2, "explain": "4 个电子填 π₁（2 个）、π₂（2 个）。最高的有电子的轨道 HOMO = π₂，最低的空轨道 LUMO = π₃∗（讲义第 162 页图上就标着）。"},
+  {"id": "q5_30", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 119, "stem": "丁二烯的 π MO 里，π₃∗ 有几个节点（node，垂直于分子链）？", "options": ["0", "1", "2", "3", "4"], "answer": 2, "explain": "规律：从下往上，π₁ 有 0 个节点、π₂ 有 1 个、π₃∗ 有 2 个、π₄∗ 有 3 个（πₙ 有 n − 1 个）。节点越多，能量越高。"},
+  {"id": "q5_31", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 120, "stem": "丁二烯中填满电子的 π₂ 告诉我们，哪些 C–C 键更强？", "options": ["中间的 C2–C3", "两头的 C1–C2 和 C3–C4", "三根一样强", "只有 C1–C2", "三根都不成键"], "answer": 1, "explain": "讲义第 159 页：π₂ 在 C1–C2、C3–C4 之间同号（成键），在 C2–C3 之间有节点（反键）。所以外侧两根比中间那根强，和路易斯结构 CH₂=CH–CH=CH₂ 一致。"},
+  {"id": "q5_32", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 121, "stem": "丁二烯的 C2–C3 是「单键」。它能自由旋转吗？", "options": ["能，因为单键都能自由旋转", "能，因为 C2、C3 是 sp³", "不能，因为 C2–C3 是三键", "不能：最低的 π₁ 铺在 4 个 C 上，C2–C3 之间也有 π 重叠，一转就破坏了，所以分子是平的", "不能，因为 C2–C3 之间有氢键"], "answer": 3, "explain": "讲义第 160 页：Is 1,3-butadiene flat or is there free rotation about C2–C3? Answer: NO（不能自由转）。π₁ 是一个连通 4 个原子的大 π，转 C2–C3 会让这部分重叠断开。"},
+  {"id": "q5_33", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 122, "stem": "苯（benzene）6 个 C 一共 24 个价电子（不算 H 的电子）。其中有几个在 σ 键里？", "options": ["24", "18", "6", "12", "30"], "answer": 1, "explain": "讲义第 161 页：每个 C 是 sp²，拿 3 个电子去形成 3 根 σ 键（2 根 C–C + 1 根 C–H），6 × 3 = 18；剩下 6 个在 p_z 里，就是 6 个 π 电子。"},
+  {"id": "q5_34", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 123, "stem": "苯的 6 个 π MO 中，HOMO 是：", "options": ["π₁", "π₄∗ 和 π₅∗", "π₆∗", "π₁ 和 π₂", "能量相同（简并，degenerate）的一对：π₂ 和 π₃"], "answer": 4, "explain": "讲义第 161、163 页：6 个 p_z → 3 个成键（π₁；π₂、π₃ 简并）+ 3 个反键（π₄∗、π₅∗ 简并；π₆∗）。6 个电子填满 π₁、π₂、π₃，HOMO 是简并的 π₂/π₃，LUMO 是 π₄∗/π₅∗。"},
+  {"id": "q5_35", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 124, "stem": "讲义第 161 页：苯的 π 体系「overall bond order」是多少？", "options": ["3", "6", "1.5", "1", "0.5"], "answer": 0, "explain": "π 键级 = (6 − 0) / 2 = 3，相当于 3 根 π 键（和路易斯结构的 3 根双键一致），平分到 6 根 C–C 上 → 每根 C–C 总键级 1 + ½ = 1.5。"},
+  {"id": "q5_36", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 125, "stem": "芳香烃（aromatic hydrocarbons，比如苯）比一般共轭分子更稳定，原因是：", "options": ["它们只有单键", "它们的 C 都是 sp³", "它们有手性碳", "它们的 π 电子都在反键轨道里", "它们是环状的共轭体系，π 电子离域在整个环上"], "answer": 4, "explain": "讲义第 160 页：aromatic = cyclic + conjugated，比只靠共轭预期的还要稳定，因为 π 电子离域（delocalization of π e⁻）。苯的「圆圈」写法代表 6 个离域 π 电子。"},
+  {"id": "q5_37", "topic": "CH21 · 共轭与芳香性（conjugation）", "num": 126, "stem": "1,3,5-己三烯（CH₂=CH–CH=CH–CH=CH₂）也有 6 个 π 电子，但比苯不稳定。讲义给的原因是：", "options": ["它的 C 都是 sp³", "它没有 π 键", "它的 π 电子全在反键轨道", "它是环状的", "它是链状的，不能像苯那样画出等价的共振结构（no resonance）"], "answer": 4, "explain": "讲义第 161 页：the acyclic counterpart 1,3,5-hexatriene is less stable, in part, because it doesn't exhibit resonance。"},
+  {"id": "q5_38", "topic": "CH21 · 官能团（functional groups）", "num": 127, "stem": "1-氯丁烷中的 C–Cl 键和 C–H 键相比：", "options": ["更不极性、更短、更强", "完全一样", "C–Cl 是 π 键", "C–Cl 是离子键", "更极性、更长、更弱，所以更容易反应"], "answer": 4, "explain": "讲义第 165 页：卤代烃（halohydrocarbon，R–X）的 C–X 键更极性、更长、更弱，所以更活泼，能断成 R· + X·。"},
+  {"id": "q5_39", "topic": "CH21 · 官能团（functional groups）", "num": 128, "stem": "醇 R–OH 中，连着 –OH 的那个 C 又连着 2 个其他 C。这是：", "options": ["伯醇（1° alcohol）", "仲醇（2° alcohol）", "叔醇（3° alcohol）", "酚（phenol）", "醚（ether）"], "answer": 1, "explain": "讲义第 165 页：R–CH₂OH 是 1°，RR′CHOH 是 2°，RR′R″C–OH 是 3°。数的是 –OH 所在的 C 连了几个 C。"},
+  {"id": "q5_40", "topic": "CH21 · 官能团（functional groups）", "num": 129, "stem": "苯酚（phenol）的酸性比一般的醇强。原因是：", "options": ["O–H 键是离子键", "苯酚没有 O–H 键", "失去 H⁺ 后，负电荷能通过共振离域到苯环上，更稳定", "苯环是 sp³ 杂化", "苯酚的 O 上没有孤对"], "answer": 2, "explain": "讲义第 165 页：phenol is even more acidic because of the ability to delocalize the negative charge around the ring。电荷越分散，负离子越稳定，越容易给出 H⁺。"},
+  {"id": "q5_41", "topic": "CH21 · 官能团（functional groups）", "num": 130, "stem": "两个醇分子缩合（condensation）：2 R–OH → ? + H₂O。产物是：", "options": ["醚（ether）R–O–R，它在水中的溶解度比醇小得多", "酯（ester）", "醛（aldehyde）", "胺（amine）", "羧酸（carboxylic acid）"], "answer": 0, "explain": "讲义第 165 页：2 R–OH → R–O–R + H₂O。醚没有连在 O 上的 H，不能和水形成那么多氢键，所以溶解度小得多。"},
+  {"id": "q5_42", "topic": "CH21 · 官能团（functional groups）", "num": 131, "stem": "下列哪个是醛（aldehyde）？", "options": ["R–CO–R′：羰基 C 上连两个烃基", "R–COOH", "R–CHO：羰基 C 上至少连着 1 个 H", "R–O–R′", "R–NH₂"], "answer": 2, "explain": "讲义第 166 页：羰基（carbonyl）C=O 上，R₁/R₂ 有 H → 醛（butanal）；两个都是烃基 → 酮（ketone，butanone）；一个是 –OH → 羧酸（carboxylic acid，butanoic acid）。"},
+  {"id": "q5_43", "topic": "CH21 · 官能团（functional groups）", "num": 132, "stem": "名字和类别配对正确的是：", "options": ["butanol 醇，butanal 醛，butanone 酮", "butanol 酮，butanal 醇，butanone 醛", "butanol 醛，butanal 酮，butanone 醇", "butanol 醇，butanal 酮，butanone 醛", "三个都是醇"], "answer": 0, "explain": "后缀：-ol 醇（alcohol），-al 醛（aldehyde），-one 酮（ketone），-oic acid 羧酸，-oate 酯，-amine 胺。"},
+  {"id": "q5_44", "topic": "CH21 · 官能团（functional groups）", "num": 133, "stem": "酯（ester，例如 butanoic acid 的甲酯）是怎么得到的？", "options": ["羧酸 + 醇缩合，脱去 H₂O", "两个醇缩合", "醛加氢", "胺 + 醇", "烷烃加 O₂"], "answer": 0, "explain": "讲义第 166 页：羧酸的 –OH 被 –OR 取代。butanoic acid + CH₃OH → methyl butanoate + H₂O，这是缩合反应（condensation）。"},
+  {"id": "q5_45", "topic": "CH21 · 官能团（functional groups）", "num": 134, "stem": "胺（amine，R–NH₂）为什么是碱（base）？", "options": ["N 上没有电子", "它能给出 H⁺", "N 上有一对孤对电子，能接受 H⁺，变成铵离子 R–NH₃⁺", "N 是 sp 杂化", "它含有 C=O"], "answer": 2, "explain": "讲义第 166 页：amines act as bases (proton acceptors)。N 的孤对接受 H⁺：R–NH₂ + H⁺ → R–NH₃⁺。此时 N 是 sp³，第 4 个 sp³ 和 H 的 1s 成键。"},
+  {"id": "q5_46", "topic": "CH21 · 官能团（functional groups）", "num": 135, "stem": "羧酸和胺缩合，得到酰胺（amide）。反应时，胺的 N 用孤对去进攻：", "options": ["羰基 C（带 δ+）", "羰基 O（带 δ−）", "羧酸的 H", "胺自己的 H", "烃基 R 上的 C"], "answer": 0, "explain": "讲义第 166–167 页：羰基 C=O 中 O 电负性大，C 带 δ+。胺的孤对（亲核）进攻 δ+ 的 C，最后脱掉 H₂O，形成 –C(=O)–NH–（酰胺键 amide link）。"},
+  {"id": "q5_47", "topic": "CH21 · 聚合物（polymers）", "num": 136, "stem": "聚合物（polymer）是：", "options": ["由几个原子组成的小分子，约 1 Å", "靠离子键结合的晶体", "只能是人工合成的", "由金属原子组成", "由许多单体（monomer）共价连接成重复单元的大分子，尺度约 10²–10³ Å"], "answer": 4, "explain": "讲义第 168 页：普通分子约 1–10 Å，聚合物 10²–10³ Å。分成合成（synthetic）和生物（biological）两大类。"},
+  {"id": "q5_48", "topic": "CH21 · 聚合物（polymers）", "num": 137, "stem": "–A–B–A–B–A–B– 这种排列的聚合物叫：", "options": ["均聚物（homopolymer）", "无规共聚物（random copolymer）", "嵌段共聚物（block copolymer）", "接枝共聚物（grafted copolymer）", "交替共聚物（alternating copolymer）"], "answer": 4, "explain": "讲义第 168 页：均聚物全是同一种单体；共聚物有 alternating（交替）、random（无规）、grafted（主链上挂支链）、block（一长段 A 接一长段 B）、crosslinked（交联成网）。"},
+  {"id": "q5_49", "topic": "CH21 · 聚合物（polymers）", "num": 138, "stem": "–A–A–A–B–B–B–C–C–C– 这种由<b>长段</b>不同单体连起来的聚合物叫：", "options": ["嵌段共聚物（block copolymer）", "交替共聚物", "无规共聚物", "接枝共聚物", "均聚物"], "answer": 0, "explain": "block = long blocks of different polymers（讲义第 168 页）。"},
+  {"id": "q5_50", "topic": "CH21 · 聚合物（polymers）", "num": 139, "stem": "聚合物主链上的 R 基团<b>全部在同一侧</b>，叫：", "options": ["间规（syndiotactic）", "无规（atactic）", "等规（isotactic）", "交联（crosslinked）", "交替（alternating）"], "answer": 2, "explain": "讲义第 169 页：same side → isotactic；opposite side（交替两侧）→ syndiotactic；random → atactic。这是立体化学（stereochemistry），会影响性质。"},
+  {"id": "q5_51", "topic": "CH21 · 聚合物（polymers）", "num": 140, "stem": "聚合物中，无规线团（random coil）和结晶区（crystallites）相比：", "options": ["无规线团坚硬，结晶区柔软", "无规线团柔软（flexible），结晶区坚硬（rigid）", "两者都很硬", "两者都很软", "二者没有区别"], "answer": 1, "explain": "讲义第 169 页的图：缠成一团的 random coil 柔软；排列整齐的 crystallites 坚硬。"},
+  {"id": "q5_52", "topic": "CH21 · 聚合物（polymers）", "num": 141, "stem": "聚合物加热超过熔化温度 Tm 后：", "options": ["变得更硬", "进入玻璃态区（glassy region）", "进入液态区：链变得无序、不再卷曲有序，刚度（stiffness）大幅下降", "化学键全部断裂", "变成单体"], "answer": 2, "explain": "讲义第 170 页：stiffness vs temperature：低温是玻璃态（glassy，有序），过了 Tm 进入 liquid region（disordered），刚度掉下来。柔韧和强度可以靠温度控制。"},
+  {"id": "q5_53", "topic": "CH21 · 聚合物（polymers）", "num": 142, "stem": "聚乙烯（polyethylene）是怎么聚合的？", "options": ["缩合聚合，每步脱一个 H₂O", "自由基加成聚合（radical addition）：O₂ 或过氧化物产生 RO·，打开 C=C，链一直增长", "两个醇脱水", "氨基酸之间形成酰胺键", "葡萄糖形成醚键"], "answer": 1, "explain": "讲义第 170 页：H₂C=CH₂ 在约 2000 atm、200 °C，用 O₂/过氧化物引发。步骤：引发（initiation）→ 增长（propagation）→ 终止（chain termination）。加成聚合不掉小分子。"},
+  {"id": "q5_54", "topic": "CH21 · 聚合物（polymers）", "num": 143, "stem": "在自由基反应机理中，「半箭头（half arrow / fishhook arrow）」表示：", "options": ["2 个电子（一对）的移动", "一个质子的移动", "一个原子核的移动", "1 个电子的移动", "整个分子的移动"], "answer": 3, "explain": "讲义第 170 页：½ arrow for 1 e⁻ moving。普通的全箭头表示一对电子移动（比如胺的孤对进攻羰基）。"},
+  {"id": "q5_55", "topic": "CH21 · 聚合物（polymers）", "num": 144, "stem": "缩合聚合（condensation polymerization）的特点是：", "options": ["不脱掉任何分子", "必须用自由基引发", "只能生成聚乙烯", "每连一次，就脱掉一个小分子，比如 H₂O、NH₃、HCl、CO₂", "单体必须含 C=C"], "answer": 3, "explain": "讲义第 171 页：condensation frequently splits off a small molecule, e.g. H₂O, NH₃, HCl, CO₂。"},
+  {"id": "q5_56", "topic": "CH21 · 聚合物（polymers）", "num": 145, "stem": "尼龙-6,6（nylon 6,6）是由哪两种单体缩合得到的？连接键是什么？", "options": ["两个乙烯，C–C 键", "葡萄糖，醚键", "两个醇，醚键", "氨基酸，酯键", "己二酸 HOOC(CH₂)₄COOH + 己二胺 H₂N(CH₂)₆NH₂，酰胺键（amide link）"], "answer": 4, "explain": "讲义第 171 页：n HO₂C(CH₂)₄CO₂H + n H₂N(CH₂)₆NH₂ → [–CO(CH₂)₄CO–NH(CH₂)₆NH–]ₙ + n H₂O。两个单体各 6 个 C，所以叫 6,6。尼龙是聚酰胺（polyamide），一种共聚物。"},
+  {"id": "q5_57", "topic": "CH21 · 聚合物（polymers）", "num": 146, "stem": "尼龙的链和链之间靠什么结合成「片层（sheet）」？", "options": ["一条链的 C=O 和另一条链的 N–H 之间的氢键（H-bond）", "共价键", "离子键", "π 键", "金属键"], "answer": 0, "explain": "讲义第 172 页：C=O 的 O 带 δ−，N–H 的 H 带 δ+，形成氢键。单个氢键是弱的静电作用，但很多个加在一起，结构就很结实（robust）。"},
+  {"id": "q5_58", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 147, "stem": "蛋白质（protein）的单体和连接方式是：", "options": ["葡萄糖，通过醚键连接", "核苷酸，通过 P–O–C 连接", "乙烯，通过 C–C 加成", "氨基酸（amino acid），通过酰胺键（肽键）连接", "醇，通过醚键"], "answer": 3, "explain": "讲义第 174 页：proteins are linked together with amide bonds formed by amino acid monomers。R 基有 20 种（可以是极性/非极性、酸性/碱性）。"},
+  {"id": "q5_59", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 148, "stem": "关于氨基酸中连着 –NH₂、–COOH、H 和 R 的那个 C，正确的是：", "options": ["它是 sp² 杂化", "它没有手性", "生物里 L 型和 D 型各占一半", "它连着 2 个相同的基团", "它是手性碳；生物合成的氨基酸都是同一种「手性」，记作 L"], "answer": 4, "explain": "讲义第 174 页：this carbon is chiral，四个基团（NH₂、COOH、H、R）各不相同。biosynthetic amino acids have the same (single) handedness, designated L。"},
+  {"id": "q5_60", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 149, "stem": "蛋白质的 α-螺旋（α-helix）：", "options": ["是平面片层", "没有固定结构", "是右手螺旋（right-handed），所以是手性的（chiral）", "是左右手各一半的混合", "是靠离子键维持的"], "answer": 2, "explain": "讲义第 174、176 页：α-helix 是右手螺旋 → chiral。另外两种二级结构：β-折叠（β-sheet，像尼龙）、无规卷曲（random coil）。一个蛋白质里可以三种同时存在。"},
+  {"id": "q5_61", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 150, "stem": "蛋白质的 β-折叠（β-sheet）和哪种合成聚合物的结构类似？", "options": ["聚乙烯", "淀粉", "DNA 双螺旋", "金刚石", "尼龙（nylon）：链之间用 C=O···H–N 氢键连成片"], "answer": 4, "explain": "讲义第 174 页：β-sheet (like nylon)。二者都有酰胺键，链之间靠 C=O···H–N 氢键形成片层。"},
+  {"id": "q5_62", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 151, "stem": "淀粉的主要成分直链淀粉（amylose）是：", "options": ["氨基酸通过酰胺键连成的聚合物", "乙烯的加成聚合物", "葡萄糖通过 C1–O–C4 醚键（糖苷键 glycoside link）连成的聚合物，α 型", "核苷酸通过磷酸连接", "己二酸和己二胺的聚合物"], "answer": 2, "explain": "讲义第 177–178 页：carbohydrates are polymers with ether linkages comprised of simple sugars (monosaccharides)。α 型的 –OH 朝下，通过另一次缩合形成 C1→C4 的醚键。"},
+  {"id": "q5_63", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 152, "stem": "DNA / RNA 的结构是：", "options": ["糖–磷酸骨架（sugar–phosphate backbone）上挂着碱基；两条链靠碱基之间的氢键形成右手双螺旋", "氨基酸链", "葡萄糖链", "纯碳链", "单条链，没有氢键"], "answer": 0, "explain": "讲义第 179–180 页：磷酸和核糖之间是 P–O–C 连接，核糖和碱基之间是 C–N–C 连接。碱基有 4 种（例如胞嘧啶 cytosine）。链形成右手螺旋，两条链靠碱基间氢键配成双螺旋。"},
+  {"id": "q5_64", "topic": "CH21 · 天然聚合物（biopolymers）", "num": 153, "stem": "蛋白质、多糖（如淀粉）分别用哪种键把单体连起来？", "options": ["醚键、酰胺键", "酰胺键、醚键（糖苷键）", "酯键、酰胺键", "C=C 双键、离子键", "氢键、氢键"], "answer": 1, "explain": "蛋白质：氨基酸之间 –CO–NH–（酰胺 / 肽键）。多糖：葡萄糖之间 C–O–C（醚 / 糖苷键）。二者都是缩合反应形成的（脱 H₂O）。注意：氢键是链与链之间的弱作用，不是连单体的键。"},
+  {"id": "q6_1", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 154, "stem": "K₃[Fe(CN)₆] 中 Fe 的氧化态（oxidation state）是：", "options": ["+2", "0", "−3", "+3", "+6"], "answer": 3, "explain": "3 个 K⁺ → 括号整体是 3−。6 个 CN⁻ 共 −6，所以 Fe + (−6) = −3 → Fe = +3。别把括号电荷 −3 当成金属的氧化态。"},
+  {"id": "q6_2", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 155, "stem": "[Co(NH₃)₅Cl]Cl₂ 中 Co 的氧化态是：", "options": ["+1", "+2", "+5", "−2", "+3"], "answer": 4, "explain": "括号外 2 个 Cl⁻ → 括号是 2+。括号里 NH₃ 是中性（0），1 个 Cl⁻ 是 −1：Co − 1 = +2 → Co = +3。"},
+  {"id": "q6_3", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 156, "stem": "Na₂[Ni(CN)₄] 中 Ni 是几个 d 电子？", "options": ["d²", "d⁸", "d⁷", "d¹⁰", "d⁶"], "answer": 1, "explain": "2 个 Na⁺ → 括号 2−；4 个 CN⁻ = −4 → Ni = +2。Ni 在第 10 族：10 − 2 = d⁸。"},
+  {"id": "q6_4", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 157, "stem": "K₄[Fe(CN)₆] 中 Fe 的 d 电子数是：", "options": ["d²", "d⁴", "d⁶", "d⁵", "d⁸"], "answer": 2, "explain": "4 个 K⁺ → 括号 4−；6 个 CN⁻ = −6 → Fe = +2。Fe 在第 8 族：8 − 2 = d⁶。"},
+  {"id": "q6_5", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 158, "stem": "下列离子中，哪一个是 d¹⁰？", "options": ["Zn²⁺", "Cu²⁺", "Fe³⁺", "Ni²⁺", "Cr³⁺"], "answer": 0, "explain": "族序数 − 电荷：Zn 12 − 2 = 10 ✅；Cu 11 − 2 = 9；Ni 10 − 2 = 8；Fe 8 − 3 = 5；Cr 6 − 3 = 3。"},
+  {"id": "q6_6", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 159, "stem": "Ni 原子是 [Ar] 4s² 3d⁸。Ni²⁺ 的电子排布是：", "options": ["[Ar] 4s¹ 3d⁷", "[Ar] 3d¹⁰", "[Ar] 4s² 3d⁶", "[Ar] 4s² 3d⁸", "[Ar] 3d⁸"], "answer": 4, "explain": "过渡金属形成离子时<b>先丢 4s 电子</b>，所以 Ni²⁺ = [Ar] 3d⁸。这就是为什么 d 电子数 = 族序数 − 电荷。"},
+  {"id": "q6_7", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 160, "stem": "[Cr(en)₃]Cl₃ 中 Cr 的氧化态和 d 电子数是：", "options": ["+3，d³", "+2，d⁴", "+3，d⁶", "+6，d⁰", "0，d⁶"], "answer": 0, "explain": "3 个 Cl⁻ → 括号 3+；en 是中性配体 → Cr = +3。Cr 在第 6 族：6 − 3 = d³。"},
+  {"id": "q6_8", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 161, "stem": "Pd 是第 46 号元素。Pd²⁺ 的 d 电子数和它属于过渡金属的第几行？", "options": ["d⁶，第 2 行", "d⁸，第 2 行（4d）", "d²，第 2 行", "d⁸，第 1 行（3d）", "d¹⁰，第 3 行"], "answer": 1, "explain": "Pd 在第 10 族、第 5 周期：10 − 2 = d⁸。第 5 周期填 4d，是过渡金属的<b>第 2 行</b>（周期数 − 3）。写排布：46 − 36 = 10 → [Kr] 5s² 4d⁸，丢掉 5s² → 4d⁸。不要在 [Kr] 后面再写 4s² 4p⁶。"},
+  {"id": "q6_9", "topic": "CH19 · 氧化态与 d 电子（oxidation state）", "num": 162, "stem": "为什么 Zr（第 2 行）和 Hf（第 3 行）的原子半径几乎一样？", "options": ["它们的氧化态不同", "Zr 是 d¹⁰", "镧系收缩（lanthanide contraction）：Hf 前面填了 4f，4f 屏蔽差，有效核电荷增大", "Hf 是主族元素", "Hf 的电子更少"], "answer": 2, "explain": "第 3 行前面插入了 14 个镧系元素，填的是 4f。f 电子屏蔽很差，原子被拉紧，抵消了多一层带来的变大，所以第 2、3 行同族元素大小接近。"},
+  {"id": "q6_10", "topic": "CH19 · 配合物基础（coordination basics）", "num": 163, "stem": "在配合物里，配体（ligand）和金属分别扮演什么角色？", "options": ["两者都是路易斯碱", "配体给出质子（H⁺）", "金属给出电子对", "配体是路易斯碱（给电子对），金属是路易斯酸（接受电子对）", "配体是路易斯酸，金属是路易斯碱"], "answer": 3, "explain": "配位键（dative bond）的两个电子都来自配体：配体 = Lewis base，金属 = Lewis acid。"},
+  {"id": "q6_11", "topic": "CH19 · 配合物基础（coordination basics）", "num": 164, "stem": "[Co(en)₃]³⁺ 的配位数（coordination number）是：", "options": ["2", "3", "6", "4", "9"], "answer": 2, "explain": "配位数数的是<b>给体原子</b>（donor atoms）。en（H₂N–CH₂–CH₂–NH₂）有 2 个 N 给体（双齿 bidentate），3 × 2 = 6 → 八面体。"},
+  {"id": "q6_12", "topic": "CH19 · 配合物基础（coordination basics）", "num": 165, "stem": "[Cu(NH₃)₄]²⁺ 的配位数是：", "options": ["4", "6", "12", "2", "3"], "answer": 0, "explain": "4 个 NH₃，每个用 N 上的 1 对孤对电子：CN = 4。"},
+  {"id": "q6_13", "topic": "CH19 · 配合物基础（coordination basics）", "num": 166, "stem": "下列哪一个是双齿配体（bidentate ligand）？", "options": ["NH₃", "Cl⁻", "H₂O", "CO", "乙二胺（en，H₂NCH₂CH₂NH₂）"], "answer": 4, "explain": "en 两端各有一个 N 能给电子对，可以同时连在同一个金属上，形成螯合物（chelate）。其他都是单齿（monodentate）。"},
+  {"id": "q6_14", "topic": "CH19 · 配合物基础（coordination basics）", "num": 167, "stem": "EDTA⁴⁻ 和一个金属离子结合时，能提供几个给体原子？", "options": ["8", "6", "1", "4", "2"], "answer": 1, "explain": "EDTA⁴⁻ 是六齿配体（hexadentate）：2 个 N + 4 个羧酸根 O，一个配体就占满八面体的 6 个位置。"},
+  {"id": "q6_15", "topic": "CH19 · 配合物基础（coordination basics）", "num": 168, "stem": "配位数 2、4、6 最常见的几何构型分别是：", "options": ["直线；三角形；八面体", "弯曲；四面体；三角棱柱", "直线；四面体；三角双锥", "直线；四面体或平面正方形；八面体", "平面；八面体；四面体"], "answer": 3, "explain": "CN 2 linear；CN 4 tetrahedral 或 square planar（d⁸ 多为平面正方形）；CN 6 octahedral。"},
+  {"id": "q6_16", "topic": "CH19 · 配合物基础（coordination basics）", "num": 169, "stem": "「螯合物（chelate）」指的是：", "options": ["只含单齿配体的配合物", "一个多齿配体用两个以上给体原子夹住同一个金属形成的环状结构", "含有两个金属中心的配合物", "没有配体的金属离子", "金属和金属之间的键"], "answer": 1, "explain": "chelate 来自希腊语「蟹钳」：多齿配体（如 en、EDTA）像钳子一样夹住金属。"},
+  {"id": "q6_17", "topic": "CH19 · 命名（nomenclature）", "num": 170, "stem": "[Co(NH₃)₆]Cl₃ 的名称是：", "options": ["hexaamminechromium(III) chloride", "cobalt hexaammine(III) chloride", "hexaamminecobaltate(III) chloride", "hexaaminecobalt(III) trichloride", "hexaamminecobalt(III) chloride"], "answer": 4, "explain": "阳离子在前。NH₃ 叫 ammine（两个 m）。配离子是阳离子，金属不加 -ate。Co = cobalt（Cr 才是 chromium）。阴离子部分直接叫 chloride，不加 tri。"},
+  {"id": "q6_18", "topic": "CH19 · 命名（nomenclature）", "num": 171, "stem": "K₃[Fe(CN)₆] 的名称是：", "options": ["hexacyanoiron(III) potassium", "potassium hexacyanoiron(III)", "tripotassium hexacyanoferrate(II)", "potassium hexacyanoferrate(III)", "potassium hexacyanoferrate(VI)"], "answer": 3, "explain": "配离子是阴离子（3−）→ 金属加 -ate，铁用拉丁词根 → ferrate。Fe 是 +3。"},
+  {"id": "q6_19", "topic": "CH19 · 命名（nomenclature）", "num": 172, "stem": "[Co(NH₃)₅Cl]Cl₂ 的名称是：", "options": ["pentaamminechlorochromium(III) chloride", "chloropentaamminecobalt(III) chloride", "pentaamminechlorocobalt(III) chloride", "pentaamminechlorocobalt(II) dichloride", "pentaamminechlorocobaltate(III) chloride"], "answer": 2, "explain": "配体按字母顺序：ammine（a）在 chloro（c）前；penta 这样的前缀不算字母。Co 是 +3。阳离子配离子，不加 -ate。"},
+  {"id": "q6_20", "topic": "CH19 · 命名（nomenclature）", "num": 173, "stem": "[Pt(NH₃)₂Cl₂] 的名称是：", "options": ["diamminedichloroplatinum(II)", "diamminedichloroplatinum(IV)", "dichlorodiammineplatinum(II)", "diamminedichloroplatinate(II)", "biamminebichloroplatinum(II)"], "answer": 0, "explain": "中性配合物，不加 -ate。字母顺序 ammine 在 chloro 前。数量前缀是 di，不是 bi。Pt = +2。"},
+  {"id": "q6_21", "topic": "CH19 · 命名（nomenclature）", "num": 174, "stem": "potassium tetrachloroplatinate(II) 的化学式是：", "options": ["K₂[PtCl₆]", "K₂[PtCl₄]", "K[PtCl₄]", "[PtCl₄]K₂Cl", "K₄[PtCl₄]"], "answer": 1, "explain": "Pt(II) + 4 Cl⁻ → 括号电荷 = +2 − 4 = 2−，需要 2 个 K⁺。-ate 也提醒你：这个配离子是阴离子。"},
+  {"id": "q6_22", "topic": "CH19 · 命名（nomenclature）", "num": 175, "stem": "tetraaquadichlorochromium(III) chloride 的化学式是：", "options": ["[Cr(H₂O)₄Cl₂]Cl", "[Cr(H₂O)₄]Cl₃", "[Cr(H₂O)₄Cl₂]Cl₃", "[Cr(H₂O)₄Cl₂]", "[Co(H₂O)₄Cl₂]Cl"], "answer": 0, "explain": "Cr(III) + 2 Cl⁻ + 4 H₂O → 括号 = +3 − 2 = 1+，外面需要 1 个 Cl⁻。aqua = H₂O，chromium = Cr。"},
+  {"id": "q6_23", "topic": "CH19 · 命名（nomenclature）", "num": 176, "stem": "[Co(en)₃]Cl₃ 的名称是：", "options": ["tris(ethylenediamine)cobaltate(III) chloride", "tris(ethylenediamine)cobalt(II) chloride", "tris(ethylenediamine)cobalt(III) chloride", "hexa(ethylenediamine)cobalt(III) chloride", "triethylenediaminecobalt(III) chloride"], "answer": 2, "explain": "配体名字本身复杂（ethylenediamine 里已有 di），所以用 bis / tris 并加括号。"},
+  {"id": "q6_24", "topic": "CH19 · 异构（isomerism）", "num": 177, "stem": "[Co(NH₃)₅Br]SO₄ 和 [Co(NH₃)₅SO₄]Br 是哪种异构体？", "options": ["水合异构（hydrate isomers）", "几何异构（geometric isomers）", "键合异构（linkage isomers）", "光学异构（optical isomers）", "电离异构（ionization isomers）"], "answer": 4, "explain": "括号里的阴离子和括号外的阴离子互换，溶于水后放出的离子不同（一个放出 SO₄²⁻，一个放出 Br⁻）。"},
+  {"id": "q6_25", "topic": "CH19 · 异构（isomerism）", "num": 178, "stem": "[Co(NH₃)₅(NO₂)]²⁺（N 连金属）和 [Co(NH₃)₅(ONO)]²⁺（O 连金属）是：", "options": ["电离异构", "配位异构", "对映异构", "键合异构（linkage isomers）", "顺反异构"], "answer": 3, "explain": "NO₂⁻ 是两可配体（ambidentate），可以用 N 连（nitro）也可以用 O 连（nitrito）。SCN⁻ / NCS⁻ 同理。"},
+  {"id": "q6_26", "topic": "CH19 · 异构（isomerism）", "num": 179, "stem": "[Cr(H₂O)₆]Cl₃ 和 [Cr(H₂O)₅Cl]Cl₂·H₂O 是：", "options": ["键合异构", "fac/mer 异构", "水合异构（hydrate isomers）", "电离异构", "配位异构"], "answer": 2, "explain": "区别在于 H₂O 在配位层里面还是作为结晶水在外面。"},
+  {"id": "q6_27", "topic": "CH19 · 异构（isomerism）", "num": 180, "stem": "[Co(NH₃)₆][Cr(CN)₆] 和 [Cr(NH₃)₆][Co(CN)₆] 是：", "options": ["电离异构", "它们是同一个化合物", "键合异构", "配位异构（coordination isomers）", "水合异构"], "answer": 3, "explain": "两个配离子之间交换了配体（或者说交换了金属）。"},
+  {"id": "q6_28", "topic": "CH19 · 异构（isomerism）", "num": 181, "stem": "八面体 [Co(NH₃)₄Cl₂]⁺ 有几个几何异构体？", "options": ["0", "2（cis 和 trans）", "1", "3", "4"], "answer": 1, "explain": "MA₄B₂：两个 Cl 相邻（90°，cis）或相对（180°，trans）。"},
+  {"id": "q6_29", "topic": "CH19 · 异构（isomerism）", "num": 182, "stem": "下列哪一个<b>没有</b>顺反（cis/trans）异构体？", "options": ["四面体 [ZnCl₂(NH₃)₂]", "平面正方形 [Pd(NH₃)₂Br₂]", "八面体 [Cr(H₂O)₄Br₂]⁺", "八面体 [Co(NH₃)₄Cl₂]⁺", "平面正方形 [Pt(NH₃)₂Cl₂]"], "answer": 0, "explain": "四面体的 4 个顶点两两相邻，任意两个位置都等价，所以没有 cis/trans。平面正方形和八面体都有。"},
+  {"id": "q6_30", "topic": "CH19 · 异构（isomerism）", "num": 183, "stem": "八面体 [Co(NH₃)₃Cl₃] 的 fac 和 mer 异构，哪个说法正确？", "options": ["两者是对映体", "fac 中有一对 Cl 成 180°", "mer 有 3 对 Cl 成 180°", "只有 fac 一种", "mer 中有一对 Cl 互成 180°；fac 中 3 个 Cl 占一个三角面，两两成 90°"], "answer": 4, "explain": "fac（facial）：3 个相同配体在八面体的一个面上，两两相邻。mer（meridional）：3 个在一条「经线」上，两端那一对成 180°。"},
+  {"id": "q6_31", "topic": "CH19 · 异构（isomerism）", "num": 184, "stem": "[Co(en)₂Cl₂]⁺ 一共有几个立体异构体（stereoisomers）？", "options": ["6", "3", "1", "2", "4"], "answer": 1, "explain": "trans 只有 1 个（有对称面，和镜像重合）。cis 是手性的（chiral），有一对对映体 Δ 和 Λ。合计 1 + 2 = 3。"},
+  {"id": "q6_32", "topic": "CH19 · 异构（isomerism）", "num": 185, "stem": "下列哪一个是手性的（chiral，有对映体）？", "options": ["trans-[Co(en)₂Cl₂]⁺", "[Co(NH₃)₆]³⁺", "[Pt(NH₃)₂Cl₂]", "[Zn(NH₃)₄]²⁺", "[Co(en)₃]³⁺"], "answer": 4, "explain": "[Co(en)₃]³⁺ 三个 en 像螺旋桨，左旋和右旋不能重合。其他都有对称面。"},
+  {"id": "q6_33", "topic": "CH19 · 异构（isomerism）", "num": 186, "stem": "平面正方形的顺铂（cisplatin）是 cis-[Pt(NH₃)₂Cl₂]。它的两个 Cl 之间的夹角是：", "options": ["109.5°", "180°", "60°", "90°", "120°"], "answer": 3, "explain": "平面正方形里相邻位置成 90°（cis），相对位置成 180°（trans）。"},
+  {"id": "q6_34", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 187, "stem": "八面体场中，哪两个 d 轨道组成 e_g？", "options": ["d_z² 和 d_x²−y²", "d_xz 和 d_yz", "d_xy 和 d_x²−y²", "d_xy 和 d_xz", "d_z² 和 d_xy"], "answer": 0, "explain": "八面体的配体在 x、y、z 轴上。d_z² 和 d_x²−y² 的瓣正对着轴，被配体推得最厉害，能量升高，记作 e_g。"},
+  {"id": "q6_35", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 188, "stem": "八面体场中，一个电子放进 t₂g 和放进 e_g，能量变化分别是：", "options": ["−Δₒ；+Δₒ", "−3/5 Δₒ；+2/5 Δₒ", "−2/5 Δₒ；+3/5 Δₒ", "+2/5 Δₒ；−3/5 Δₒ", "0；+Δₒ"], "answer": 2, "explain": "重心不变：3 个 t₂g × (−2/5) + 2 个 e_g × (+3/5) = 0；两组相差 3/5 + 2/5 = Δₒ。个数少的那组动得多。"},
+  {"id": "q6_36", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 189, "stem": "[Cr(H₂O)₆]³⁺（Cr³⁺，d³）的 CFSE 是：", "options": ["−6/5 Δₒ", "−3/5 Δₒ", "+6/5 Δₒ", "0", "−2/5 Δₒ"], "answer": 0, "explain": "3 个电子都在 t₂g：CFSE = 0 × 3/5 − 3 × 2/5 = −6/5 Δₒ。<b>别丢负号</b>：在 t₂g 是更稳定的。"},
+  {"id": "q6_37", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 190, "stem": "高自旋 Fe²⁺（d⁶）的八面体 CFSE 是：", "options": ["0", "−12/5 Δₒ", "+2/5 Δₒ", "−4/5 Δₒ", "−2/5 Δₒ"], "answer": 4, "explain": "高自旋 d⁶ = t₂g⁴ e_g²：2 × 3/5 − 4 × 2/5 = 6/5 − 8/5 = −2/5 Δₒ。"},
+  {"id": "q6_38", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 191, "stem": "低自旋 Co³⁺（d⁶）的八面体 CFSE（只算 Δₒ 部分）是：", "options": ["−6/5 Δₒ", "−2/5 Δₒ", "−12/5 Δₒ", "+12/5 Δₒ", "−18/5 Δₒ"], "answer": 2, "explain": "低自旋 d⁶ = t₂g⁶ e_g⁰：0 − 6 × 2/5 = −12/5 Δₒ。"},
+  {"id": "q6_39", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 192, "stem": "下列哪种八面体排布的 CFSE <b>等于 0</b>？", "options": ["低自旋 d⁶（t₂g⁶）", "高自旋 d⁵（t₂g³ e_g²）", "低自旋 d⁵（t₂g⁵）", "d³（t₂g³）", "d⁸（t₂g⁶ e_g²）"], "answer": 1, "explain": "t₂g³ e_g²：2 × 3/5 − 3 × 2/5 = 0。d¹⁰ 和 d⁰ 也是 0。d⁸ 是 −6/5 Δₒ，低自旋 d⁵ 是 −10/5 = −2 Δₒ。"},
+  {"id": "q6_40", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 193, "stem": "八面体 Ni²⁺（d⁸）的 CFSE 是：", "options": ["+6/5 Δₒ", "−8/5 Δₒ", "−12/5 Δₒ", "−6/5 Δₒ", "0"], "answer": 3, "explain": "d⁸ 只有一种排法：t₂g⁶ e_g²。2 × 3/5 − 6 × 2/5 = 6/5 − 12/5 = −6/5 Δₒ。"},
+  {"id": "q6_41", "topic": "CH19 · 晶体场与 CFSE（crystal field）", "num": 194, "stem": "为什么 d_xy 在八面体场中能量比 d_x²−y² 低？", "options": ["d_xy 的电子更少", "d_xy 是成键轨道", "d_xy 的瓣夹在 x 轴和 y 轴之间，避开了轴上的配体，受到的排斥小", "d_xy 离原子核更远", "d_xy 有更多节面"], "answer": 2, "explain": "两者形状一样，只是 d_x²−y² 的瓣正对 x、y 轴（配体在那里），d_xy 转了 45°，躲开了配体。"},
+  {"id": "q6_42", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 195, "stem": "八面体配合物中，哪些 d 电子数需要区分高自旋和低自旋？", "options": ["d⁴、d⁵、d⁶、d⁷", "d¹、d²、d³", "d⁸、d⁹、d¹⁰", "所有 d¹–d¹⁰", "只有 d⁵"], "answer": 0, "explain": "d¹–d³ 只能各占一个 t₂g；d⁸–d¹⁰ 两种走法结果相同。只有 d⁴–d⁷ 的电子要选择「配对」还是「往上跳」。"},
+  {"id": "q6_43", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 196, "stem": "八面体配合物在什么条件下是低自旋（low spin）？", "options": ["Δₒ = 0", "Δₒ > P（成对能 pairing energy）", "金属是 d¹⁰", "配体是弱场", "Δₒ < P"], "answer": 1, "explain": "Δₒ 大，往上跳太贵，电子宁可在 t₂g 配对 → 未成对电子少 → 低自旋。"},
+  {"id": "q6_44", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 197, "stem": "[Fe(CN)₆]⁴⁻ 中有几个未成对电子？它是顺磁还是抗磁？", "options": ["4，顺磁", "1，顺磁", "6，顺磁", "0，抗磁（diamagnetic）", "2，顺磁"], "answer": 3, "explain": "Fe²⁺ d⁶，CN⁻ 是强场 → 低自旋 t₂g⁶，全部配对 → 0 个未成对 → 抗磁。"},
+  {"id": "q6_45", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 198, "stem": "[Fe(H₂O)₆]²⁺ 中有几个未成对电子？", "options": ["2", "5", "6", "0", "4"], "answer": 4, "explain": "Fe²⁺ d⁶，H₂O 偏弱场 → 高自旋 t₂g⁴ e_g²：t₂g 里 1 对 + 2 个单的，e_g 里 2 个单的 → 4 个。"},
+  {"id": "q6_46", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 199, "stem": "[Mn(H₂O)₆]²⁺ 中有几个未成对电子？", "options": ["1", "0", "4", "3", "5"], "answer": 4, "explain": "Mn²⁺：7 − 2 = d⁵。H₂O 弱场 → 高自旋 t₂g³ e_g²，5 个轨道各 1 个 → 5 个未成对。"},
+  {"id": "q6_47", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 200, "stem": "[Fe(CN)₆]³⁻ 中有几个未成对电子？", "options": ["2", "1", "5", "3", "0"], "answer": 1, "explain": "Fe³⁺：8 − 3 = d⁵。CN⁻ 强场 → 低自旋 t₂g⁵：两对 + 1 个单的 → 1 个未成对。"},
+  {"id": "q6_48", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 201, "stem": "[Co(NH₃)₆]³⁺（NH₃ 在这里是强场）是：", "options": ["高自旋，0 个未成对，抗磁", "高自旋，4 个未成对，顺磁", "低自旋，4 个未成对，顺磁", "低自旋，0 个未成对，抗磁", "低自旋，2 个未成对，顺磁"], "answer": 3, "explain": "Co³⁺ d⁶ 低自旋 → t₂g⁶ → 0 个未成对 → 抗磁。判断出低自旋以后一定要把箭头画出来再数，不要凭感觉。"},
+  {"id": "q6_49", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 202, "stem": "[CoF₆]³⁻ 和 [Co(NH₃)₆]³⁺ 都是 Co³⁺。哪个说法正确？", "options": ["[CoF₆]³⁻ 是高自旋、顺磁；[Co(NH₃)₆]³⁺ 是低自旋、抗磁", "[CoF₆]³⁻ 是低自旋", "两者都是高自旋", "两者都是抗磁", "[Co(NH₃)₆]³⁺ 有 4 个未成对电子"], "answer": 0, "explain": "同一个金属离子 P 基本不变，Δₒ 随配体变。F⁻ 弱场 → Δₒ < P → 高自旋 4 个未成对；NH₃ 强场 → 低自旋 0 个。"},
+  {"id": "q6_50", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 203, "stem": "[Cr(NH₃)₆]³⁺ 中有几个未成对电子？", "options": ["0", "6", "3", "1", "2"], "answer": 2, "explain": "Cr³⁺ d³：3 个电子各占一个 t₂g，不管强场弱场都一样 → 3 个未成对，顺磁。"},
+  {"id": "q6_51", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 204, "stem": "[RhCl₆]³⁻（Rh³⁺，d⁶）是低自旋，尽管 Cl⁻ 是弱场配体。原因是：", "options": ["Rh³⁺ 是 d¹⁰", "P 在 Rh 中特别大", "八面体总是低自旋", "Cl⁻ 其实是强场", "Rh 是第 2 行过渡金属，4d 轨道伸展更大，Δ 本身就很大"], "answer": 4, "explain": "第 2、3 行金属（Rh、Pd、Ir、Pt…）的 d 轨道更大，和配体作用更强，Δ 比第 1 行大得多，几乎永远低自旋。"},
+  {"id": "q6_52", "topic": "CH19 · 自旋与磁性（spin & magnetism）", "num": 205, "stem": "「高自旋（high spin）」中的「高」指的是：", "options": ["金属氧化态高", "未成对电子（自旋）多", "能量高的 e_g 是空的", "配体是强场", "Δₒ 大"], "answer": 1, "explain": "高/低说的是未成对电子的多少，和 Δₒ 正好反过来：Δₒ 小 → 电子分散 → 高自旋。"},
+  {"id": "q6_53", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 206, "stem": "两个八面体配合物，A 的 Δₒ 比 B 大。哪个说法正确？", "options": ["A 吸收的光波长更短", "两者吸收同样的波长", "A 吸收的光波长更长", "A 不吸收光", "A 的颜色一定更深"], "answer": 0, "explain": "Δₒ = hc/λ，Δₒ 和 λ 成反比（inversely proportional）。"},
+  {"id": "q6_54", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 207, "stem": "某配合物吸收 500 nm 的光。Δₒ 约为多少 kJ/mol？（h = 6.626×10⁻³⁴ J·s，c = 3.00×10⁸ m/s）", "options": ["约 2400 kJ/mol", "约 24 kJ/mol", "约 120 kJ/mol", "约 240 kJ/mol", "约 4.0×10⁻¹⁹ kJ/mol"], "answer": 3, "explain": "一个光子：E = hc/λ = (6.626×10⁻³⁴)(3.00×10⁸)/(500×10⁻⁹) = 3.98×10⁻¹⁹ J。× 6.022×10²³ = 2.40×10⁵ J/mol = 240 kJ/mol。注意 nm → m，J → kJ。"},
+  {"id": "q6_55", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 208, "stem": "一个配合物吸收橙色光（orange），我们看到它是什么颜色？", "options": ["橙色", "红色", "蓝色（blue）", "白色", "黄色"], "answer": 2, "explain": "看到的是没被吸收的光，即吸收色的互补色（complementary color）：橙 ↔ 蓝，红 ↔ 绿，黄 ↔ 紫。"},
+  {"id": "q6_56", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 209, "stem": "[Zn(H₂O)₆]²⁺ 是无色的，原因是：", "options": ["Zn²⁺ 是 d⁰", "Δₒ 太大，吸收在紫外", "Zn²⁺ 是 d¹⁰，e_g 已满，不能发生 d–d 跃迁", "Zn 不是金属", "H₂O 不分裂 d 轨道"], "answer": 2, "explain": "d–d 跃迁需要 t₂g 有电子、e_g 有空位。d¹⁰ 的 e_g 全满，d⁰ 没有电子，都没有 d–d 跃迁 → 一般无色。"},
+  {"id": "q6_57", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 210, "stem": "光谱化学序列（spectrochemical series）中，下列哪个配体产生的 Δₒ <b>最小</b>？", "options": ["NH₃", "CN⁻", "F⁻", "H₂O", "I⁻"], "answer": 4, "explain": "I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO。卤素最弱，其中 I⁻ 最弱。"},
+  {"id": "q6_58", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 211, "stem": "按 Δₒ 从小到大排列：", "options": ["[Co(CN)₆]³⁻ < [Co(NH₃)₆]³⁺ < [Co(H₂O)₆]³⁺ < [CoF₆]³⁻", "[CoF₆]³⁻ < [Co(H₂O)₆]³⁺ < [Co(NH₃)₆]³⁺ < [Co(CN)₆]³⁻", "[Co(H₂O)₆]³⁺ < [CoF₆]³⁻ < [Co(CN)₆]³⁻ < [Co(NH₃)₆]³⁺", "[Co(NH₃)₆]³⁺ < [CoF₆]³⁻ < [Co(H₂O)₆]³⁺ < [Co(CN)₆]³⁻", "四个一样大"], "answer": 1, "explain": "同一金属，只看配体：卤素 < O < N < C，即 F⁻ < H₂O < NH₃ < CN⁻。"},
+  {"id": "q6_59", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 212, "stem": "[Cr(H₂O)₆]³⁺ 和 [Cr(NH₃)₆]³⁺，哪个吸收的光波长更长？", "options": ["无法判断", "[Cr(NH₃)₆]³⁺", "都不吸收可见光", "[Cr(H₂O)₆]³⁺", "一样长"], "answer": 3, "explain": "H₂O < NH₃，所以 H₂O 配合物的 Δₒ 小 → 吸收的光能量低 → 波长长。"},
+  {"id": "q6_60", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 213, "stem": "[Co(H₂O)₆]²⁺ 和 [Co(H₂O)₆]³⁺，哪个 Δₒ 更大？", "options": ["[Co(H₂O)₆]³⁺，金属氧化态越高 Δₒ 越大", "无法判断", "取决于颜色", "[Co(H₂O)₆]²⁺", "一样大，配体相同"], "answer": 0, "explain": "Δₒ 不是定值。除了配体，金属氧化态越高，正电荷越多，把配体拉得越近，Δₒ 越大。"},
+  {"id": "q6_61", "topic": "CH19 · 颜色与光谱化学序列（color）", "num": 214, "stem": "光谱化学序列的大致规律（按给体原子）是：", "options": ["所有配体一样", "C < N < O < 卤素", "N < O < C < 卤素", "卤素 < O 给体 < N 给体 < C 给体", "O < 卤素 < C < N"], "answer": 3, "explain": "I⁻…F⁻（卤素）< OH⁻、H₂O（O）< NH₃、en（N）< CN⁻、CO（C）。"},
+  {"id": "q6_62", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 215, "stem": "四面体场中，d 轨道怎么分裂？", "options": ["d_x²−y² 单独在最上面", "d_z² 单独在最下面", "d_z²、d_x²−y²（e）在下，d_xy、d_xz、d_yz（t₂）在上", "和八面体一样，t₂g 在下", "五个轨道不分裂"], "answer": 2, "explain": "四面体的配体在轴之间，所以夹在轴之间的 d_xy、d_xz、d_yz 被推高，和八面体正好相反。标签没有 g，因为四面体没有对称中心。"},
+  {"id": "q6_63", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 216, "stem": "为什么四面体配合物几乎都是高自旋？", "options": ["四面体配体都是强场", "Δt ≈ 4/9 Δₒ，太小，总是比 P 小", "四面体没有 d 轨道分裂", "四面体的金属都是 d¹⁰", "Δt 比 Δₒ 大"], "answer": 1, "explain": "配体只有 4 个，而且没有正对任何 d 轨道 → Δt 只有约 4/9 Δₒ。"},
+  {"id": "q6_64", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 217, "stem": "四面体 [CoCl₄]²⁻（Co²⁺，d⁷）的电子排布是：", "options": ["e⁴ t₂³，3 个未成对", "t₂⁵ e²，3 个未成对", "t₂⁶ e¹，1 个未成对", "e² t₂⁵，1 个未成对", "e⁴ t₂³，1 个未成对"], "answer": 0, "explain": "四面体里 e 低，先填 e。高自旋：5 个轨道各放 1 个（用掉 5 个），剩下 2 个回到 e 配对 → e⁴ t₂³，t₂ 上 3 个单电子。"},
+  {"id": "q6_65", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 218, "stem": "四面体 [NiCl₄]²⁻ 和平面正方形 [Ni(CN)₄]²⁻（都是 Ni²⁺，d⁸）的磁性分别是：", "options": ["顺磁（4 个）；顺磁（2 个）", "都是顺磁", "抗磁；顺磁", "都是抗磁", "顺磁（2 个未成对）；抗磁（0 个）"], "answer": 4, "explain": "四面体 d⁸ = e⁴ t₂⁴ → 2 个未成对。平面正方形 d⁸ 把下面 4 个轨道填满，d_x²−y² 空 → 0 个。所以测磁性可以区分四配位的两种几何。"},
+  {"id": "q6_66", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 219, "stem": "平面正方形配合物中，能量最高的 d 轨道是：", "options": ["d_xz", "d_yz", "d_x²−y²", "d_z²", "d_xy"], "answer": 2, "explain": "4 个配体在 xy 平面的 x、y 轴上，d_x²−y² 正对它们，被推得最高，而且和下面差得很远。"},
+  {"id": "q6_67", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 220, "stem": "某 Ni²⁺ 四配位配合物是抗磁的（diamagnetic），它的几何构型是：", "options": ["直线", "平面正方形", "无法判断", "八面体", "四面体"], "answer": 1, "explain": "Ni²⁺ 是 d⁸（来自金属，不是来自配体数）。四面体 d⁸ 有 2 个未成对；只有平面正方形能全部配对。"},
+  {"id": "q6_68", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 221, "stem": "[Ag(NH₃)₂]⁺ 是直线型，Ag 的杂化方式是：", "options": ["sp", "sp³", "dsp²", "d²sp³", "sp²"], "answer": 0, "explain": "2 个配体 → 需要 2 个杂化轨道 → sp。杂化轨道数 = 配位数。"},
+  {"id": "q6_69", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 222, "stem": "[Pd(NH₃)₄]²⁺ 中 Pd 的杂化方式是：", "options": ["d²sp³", "sp³", "sp", "dsp²", "sp³d²"], "answer": 3, "explain": "4 个配体 → sp³ 或 dsp²。Pd²⁺ = 10 − 2 = d⁸，又是第 2 行 → 平面正方形 → dsp²。"},
+  {"id": "q6_70", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 223, "stem": "[Cd(CN)₄]²⁻ 中 Cd 的杂化方式是：", "options": ["sp", "d²sp³", "sp²", "dsp²", "sp³"], "answer": 4, "explain": "Cd 在第 12 族：12 − 2 = d¹⁰。d 轨道全满，没有空 d 轨道做 dsp² → 只能 sp³，四面体。"},
+  {"id": "q6_71", "topic": "CH19 · 四面体/平面正方形/杂化（geometry & VBT）", "num": 224, "stem": "八面体配合物的杂化方式是：", "options": ["sp³", "sp²", "sp", "d²sp³ 或 sp³d²（6 个杂化轨道）", "dsp²"], "answer": 3, "explain": "6 个配体需要 6 个杂化轨道：2 个 d + 1 个 s + 3 个 p。"},
+  {"id": "q6_72", "topic": "CH19 · 配体场理论（ligand field）", "num": 225, "stem": "CO 是光谱化学序列中最强的配体，原因是：", "options": ["CO 是 π 给体，把 t₂g 推高", "CO 是 π 受体：空的 π* 接走 t₂g 的电子，t₂g 降低，Δₒ 变大", "CO 只形成 σ 键", "CO 把 e_g 拉低", "CO 带负电荷"], "answer": 1, "explain": "反馈键（back-bonding）：金属 t₂g 的电子流进 CO 的空 π* 轨道，t₂g 被稳定（降低），离 e_g 更远 → Δₒ 大 → 强场。"},
+  {"id": "q6_73", "topic": "CH19 · 配体场理论（ligand field）", "num": 226, "stem": "Cl⁻ 等卤素是弱场配体，从配体场理论看原因是：", "options": ["卤素把 e_g 推得更高", "卤素带正电", "卤素是 π 给体：满的 p 轨道把电子推向 t₂g，t₂g 升高，Δₒ 变小", "卤素是 π 受体", "卤素不形成 σ 键"], "answer": 2, "explain": "π 给体（π donor）的满 p 轨道和 t₂g 侧面重叠并排斥它，t₂g 上升，靠近 e_g → Δₒ 变小。"},
+  {"id": "q6_74", "topic": "CH19 · 配体场理论（ligand field）", "num": 227, "stem": "下列哪个配体基本<b>只有 σ 作用</b>（没有明显 π 作用）？", "options": ["NH₃", "I⁻", "CO", "Cl⁻", "CN⁻"], "answer": 0, "explain": "NH₃ 的 N 只有一对孤对电子用来形成 σ 键，没有多余的满 p 轨道，也没有空的 π* → Δₒ 中等。"},
+  {"id": "q6_75", "topic": "CH19 · 配体场理论（ligand field）", "num": 228, "stem": "配体的 π 作用主要改变哪一组 d 轨道的能量？", "options": ["不改变任何 d 轨道", "只有 d_z²", "所有 5 个一样改变", "e_g（d_z²、d_x²−y²）", "t₂g（d_xy、d_xz、d_yz）"], "answer": 4, "explain": "t₂g 的瓣夹在轴之间，正好能和配体的 p 或 π 轨道侧面（肩并肩）重叠。σ 作用沿轴，影响的是 e_g。"}
+];
+
+const KEY = "chem1403_exam3_review_v1";
+const LET = "abcde";
+const TOPICS = [...new Set(Q.map(q => q.topic)), "全部"];
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+let S = load();
+let view = (S.ui && S.ui.view) || "notes", topic = (S.ui && S.ui.topic) || TOPICS[0], resetArmed = false;
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.main && s.wb) return s; } catch (e) {}
+  return { main: {}, wb: {} };
+}
+function save() { S.ui = { view, topic, y: window.scrollY }; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function shuffle(n) {
+  return [...Array(n).keys()];
+}
+
+function addWrong(id) {
+  const w = S.wb[id];
+  if (w) w.misses++;
+  else S.wb[id] = { misses: 1, attempts: 0, perm: shuffle(byId[id].options.length) };
+}
+function setMark(id, mark) {
+  const m = S.main[id] || (S.main[id] = {});
+  if (m.mark === mark) return;
+  const prev = m.mark;
+  m.mark = mark;
+  if (mark === "wrong") addWrong(id);
+  else if (prev === "wrong" && S.wb[id]) {           // undo a mis-click
+    S.wb[id].misses--;
+    if (S.wb[id].misses <= 0 && !S.wb[id].attempts) delete S.wb[id];
+  }
+}
+function gradeWb(w, r) { w.attempts++; w.last = r; if (r === "wrong") w.misses++; }
+
+function optButton(q, orig, pos, sel, open, locked, act) {
+  let cls = "opt";
+  if (open) { if (orig === q.answer) cls += " correct"; else if (orig === sel) cls += " wrongpick"; }
+  else if (orig === sel) cls += " selected";
+  return `<button class="${cls}" data-act="${act}" data-id="${q.id}" data-i="${orig}" ${locked ? "disabled" : ""}>` +
+         `<span class="L">${LET[pos]}</span><span>${q.options[orig]}</span></button>`;
+}
+function answerBox(q, letter) {
+  return `<div class="ans"><div><span class="k">正确答案：${letter}</span>　${q.options[q.answer]}</div><div>${q.explain}</div></div>`;
+}
+
+function mainCard(q) {
+  const m = S.main[q.id] || {};
+  const n = Q.indexOf(q) + 1;
+  const locked = !!(m.open || m.mark);
+  const opts = q.options.map((_, i) => optButton(q, i, i, m.sel, m.open, locked, "pick")).join("");
+  let badges = "";
+  if (m.mark === "right") badges += `<span class="badge ok">✓ 对</span>`;
+  if (m.mark === "wrong") badges += `<span class="badge bad">✗ 错</span>`;
+  if (S.wb[q.id]) badges += `<span class="badge wb">在错题本</span>`;
+  let actions;
+  if (!m.open) {
+    actions = `<button class="btn primary" data-act="reveal" data-id="${q.id}">▼ 看答案</button>` +
+      (m.sel == null && !m.mark ? `<span class="hint">先选一个选项，看答案时会自动判对错</span>` : "");
+  } else {
+    actions = `<button class="btn" data-act="hide" data-id="${q.id}">▲ 收起答案</button>` +
+      `<button class="btn ok ${m.mark === "right" ? "on" : ""}" data-act="mark" data-v="right" data-id="${q.id}">✓ 对</button>` +
+      `<button class="btn bad ${m.mark === "wrong" ? "on" : ""}" data-act="mark" data-v="wrong" data-id="${q.id}">✗ 错（进错题本）</button>` +
+      `<button class="btn" data-act="redo" data-id="${q.id}">↺ 重做</button>`;
+  }
+  return `<div class="card ${m.mark || ""}">` +
+    `<div class="meta"><span>第 ${q.num} 题</span><span class="tag">${q.topic}</span>${badges}</div>` +
+    `<div class="stem">${q.stem}</div><div class="opts">${opts}</div>` +
+    `<div class="actions">${actions}</div>${m.open ? answerBox(q, LET[q.answer]) : ""}</div>`;
+}
+
+function wbCard(q) {
+  const w = S.wb[q.id];
+  const n = Q.indexOf(q) + 1;
+  if (!w.perm || w.perm.length !== q.options.length) w.perm = shuffle(q.options.length);
+  const opts = w.perm.map((orig, pos) => optButton(q, orig, pos, w.sel, w.open, !!w.open, "wpick")).join("");
+  let badges = `<span class="badge wb">错过 ${w.misses} 次</span>`;
+  if (w.open && w.last === "right") badges += `<span class="badge ok">✓ 这次对了</span>`;
+  if (w.open && w.last === "wrong") badges += `<span class="badge bad">✗ 这次又错了</span>`;
+  let actions;
+  if (!w.open) {
+    actions = `<button class="btn primary" data-act="wreveal" data-id="${q.id}">▼ 看答案</button>`;
+  } else if (w.last == null) {
+    actions = `<button class="btn ok" data-act="wmark" data-v="right" data-id="${q.id}">✓ 这次做对了</button>` +
+      `<button class="btn bad" data-act="wmark" data-v="wrong" data-id="${q.id}">✗ 还是错了</button>`;
+  } else if (w.last === "right") {
+    actions = `<button class="btn ok on" data-act="wdone" data-id="${q.id}">✓ 已掌握，移出错题本</button>` +
+      `<button class="btn" data-act="wagain" data-id="${q.id}">↺ 再练一次</button>`;
+  } else {
+    actions = `<button class="btn" data-act="wagain" data-id="${q.id}">↺ 再练一次</button>`;
+  }
+  const cls = w.open && w.last ? w.last : "";
+  return `<div class="card ${cls}">` +
+    `<div class="meta"><span>原第 ${q.num} 题</span><span class="tag">${q.topic}</span>${badges}</div>` +
+    `<div class="stem">${q.stem}</div><div class="opts">${opts}</div>` +
+    `<div class="actions">${actions}</div>${w.open ? answerBox(q, LET[w.perm.indexOf(q.answer)]) : ""}</div>`;
+}
+
+function render() {
+  const total = Q.length;
+  const marks = Object.values(S.main).map(m => m.mark).filter(Boolean);
+  const right = marks.filter(m => m === "right").length, wrong = marks.length - right;
+  const wbn = Object.keys(S.wb).length;
+  document.getElementById("stats").innerHTML =
+    `已做 <b>${marks.length}</b>/${total} · <span class="ok">对 <b>${right}</b></span> · <span class="bad">错 <b>${wrong}</b></span> · 错题本 <b>${wbn}</b>`;
+  document.getElementById("bar").innerHTML =
+    `<span style="width:${right / total * 100}%;background:var(--ok)"></span><span style="width:${wrong / total * 100}%;background:var(--bad)"></span>`;
+  document.getElementById("tabs").innerHTML =
+    `<button class="tab ${view === "notes" ? "active" : ""}" data-act="view" data-v="notes">📖 知识点</button>` +
+    `<button class="tab ${view === "all" ? "active" : ""}" data-act="view" data-v="all">全部题目</button>` +
+    `<button class="tab ${view === "wb" ? "active" : ""}" data-act="view" data-v="wb">错题本 (${wbn})</button>` +
+    `<button class="tab reset ${resetArmed ? "armed" : ""}" data-act="reset">${resetArmed ? "再点一次确认清空" : "重置进度"}</button>`;
+  if (view === "notes") {
+    document.getElementById("chips").innerHTML = "";
+    document.getElementById("list").innerHTML = '<div class="notes">' + document.getElementById("notesSrc").innerHTML + '</div>';
+    return;
+  }
+  document.getElementById("chips").innerHTML =
+    TOPICS.map(t => { const qs = Q.filter(q => t === "全部" || q.topic === t); const d = qs.filter(q => (S.main[q.id] || {}).mark).length; const bad = qs.filter(q => (S.main[q.id] || {}).mark === "wrong").length; return `<button class="chip ${t === topic ? "active" : ""}" data-act="topic" data-v="${t}">${t}　${d}/${qs.length}${bad ? " · 错 " + bad : ""}</button>`; }).join("");
+
+  const list = document.getElementById("list");
+  let qs = Q.filter(q => topic === "全部" || q.topic === topic);
+  if (view === "wb") qs = qs.filter(q => S.wb[q.id]);
+  if (!qs.length) {
+    list.innerHTML = `<div class="empty">${view === "wb" ? "错题本是空的。在「全部题目」里标为错的题会自动加进来。" : "这个分类没有题目。"}</div>`;
+    return;
+  }
+  const note = view === "wb"
+    ? `<p class="note">错题本保持原来的选项顺序（解析里会提到选项字母）。做对后点「已掌握」移出；还想巩固就点「再练一次」。</p>`
+    : `<p class="note">选一个选项 → 点「看答案」自动判对错。纸上做的题可以直接看答案，再手动点 ✓ / ✗。标为错的题会进错题本。<b>每一步都自动保存在本机浏览器里，刷新或关掉再打开都还在。</b></p>`;
+  list.innerHTML = note + qs.map(q => view === "wb" ? wbCard(q) : mainCard(q)).join("");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id, v = b.dataset.v;
+  const i = b.dataset.i != null ? Number(b.dataset.i) : null;
+  const q = id ? byId[id] : null;
+  if (act !== "reset") resetArmed = false;
+  switch (act) {
+    case "view": view = v; window.scrollTo(0, 0); break;
+    case "topic": topic = v; window.scrollTo(0, 0); break;
+    case "reset":
+      if (!resetArmed) { resetArmed = true; break; }
+      S = { main: {}, wb: {} }; resetArmed = false; break;
+    case "pick": { const m = S.main[id] || (S.main[id] = {}); if (m.open || m.mark) return; m.sel = i; break; }
+    case "reveal": {
+      const m = S.main[id] || (S.main[id] = {});
+      m.open = true;
+      if (m.sel != null && !m.mark) setMark(id, m.sel === q.answer ? "right" : "wrong");
+      break;
+    }
+    case "hide": S.main[id].open = false; break;
+    case "mark": setMark(id, v); break;
+    case "redo": delete S.main[id]; break;
+    case "wpick": { const w = S.wb[id]; if (w.open) return; w.sel = i; break; }
+    case "wreveal": { const w = S.wb[id]; w.open = true; if (w.sel != null) gradeWb(w, w.sel === q.answer ? "right" : "wrong"); break; }
+    case "wmark": gradeWb(S.wb[id], v); break;
+    case "wagain": { const w = S.wb[id]; w.sel = null; w.open = false; w.last = null; w.perm = shuffle(q.options.length); break; }
+    case "wdone": delete S.wb[id]; break;
+  }
+  save();
+  render();
+});
+
+render();
+if (S.ui && S.ui.y) window.scrollTo(0, S.ui.y);
+let _t; window.addEventListener("scroll", () => { clearTimeout(_t); _t = setTimeout(save, 300); });
+</script>
+</body>
+</html>
