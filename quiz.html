@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
-  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  header { position: static; background: var(--bg); border-bottom: 1px solid var(--border); }
   .wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
   .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; flex-wrap: wrap; }
   h1 { font-size: 18px; margin: 0; }
@@ -35,7 +35,8 @@
   .tab.active, .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .tab.reset { margin-left: auto; color: var(--muted); }
   .tab.reset.armed { color: var(--bad); border-color: var(--bad); }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 12px; }
+  .chips { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+  .chips > * { flex: 0 0 auto; white-space: nowrap; }
   .chip { font-size: 12px; padding: 2px 10px; }
   main { padding: 16px 0 60px; }
   .note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
@@ -88,7 +89,7 @@
   <div class="top"><h1>CHEM1403 Exam 3 总复习（CH14 pt.2 + CH21 + CH19）</h1><div class="stats" id="stats"></div></div>
   <div class="bar" id="bar"></div>
   <div class="tabs" id="tabs"></div>
-  <div class="chips" id="chips"></div>
+  <div id="chips"></div>
 </div></header>
 <main class="wrap" id="list"></main>
 <div id="notesSrc" hidden><p class="note">Exam 3 · 12/2 · 25 道选择题（MC）× 4 分 · 75 分钟 · 按章节分区，每一区最后几题最难。范围（scope）：<b>CH14 第 2 部分 + CH21 + CH19</b>。两份样卷都是 CH14 占 5 题、CH21 占 10 题、CH19 占 10 题。公式纸（equation sheet）只有 c = νλ、E = hν、CFSE = (#e_g)(3/5)Δₒ − (#t₂g)(2/5)Δₒ。</p>
@@ -660,6 +661,9 @@ const Q = [
 const KEY = "chem1403_exam3_review_v1";
 const LET = "abcde";
 const TOPICS = [...new Set(Q.map(q => q.topic)), "全部"];
+const GRP = t => t === "全部" ? "全部" : t.startsWith("★") ? "★ 样卷补充" : t.split(" · ")[0];
+const GROUPS = ["★ 样卷补充", "CH14", "CH21", "CH19", "全部"];
+const inT = (q, t) => t === "全部" || q.topic === t || (t[0] === "@" && GRP(q.topic) === t.slice(1));
 const byId = Object.fromEntries(Q.map(q => [q.id, q]));
 let S = load();
 let view = (S.ui && S.ui.view) || "notes", topic = (S.ui && S.ui.topic) || TOPICS[0], resetArmed = false;
@@ -774,10 +778,17 @@ function render() {
     return;
   }
   document.getElementById("chips").innerHTML =
-    TOPICS.map(t => { const qs = Q.filter(q => t === "全部" || q.topic === t); const d = qs.filter(q => (S.main[q.id] || {}).mark).length; const bad = qs.filter(q => (S.main[q.id] || {}).mark === "wrong").length; return `<button class="chip ${t === topic ? "active" : ""}" data-act="topic" data-v="${t}">${t}　${d}/${qs.length}${bad ? " · 错 " + bad : ""}</button>`; }).join("");
+    (() => {
+      const cnt = t => { const qs = Q.filter(q => inT(q, t)); const d = qs.filter(q => (S.main[q.id] || {}).mark).length; const bad = qs.filter(q => (S.main[q.id] || {}).mark === "wrong").length; return `${d}/${qs.length}${bad ? " · 错 " + bad : ""}`; };
+      const g = topic[0] === "@" ? topic.slice(1) : GRP(topic);
+      const gv = G => G === "全部" ? "全部" : "@" + G;
+      const sub = g === "全部" ? [] : ["@" + g, ...TOPICS.filter(t => t !== "全部" && GRP(t) === g)];
+      return `<div class="chips">` + GROUPS.map(G => `<button class="tab ${G === g ? "active" : ""}" data-act="topic" data-v="${gv(G)}">${G}　${cnt(gv(G))}</button>`).join("") + `</div>` +
+        (sub.length ? `<div class="chips">` + sub.map(t => `<button class="chip ${t === topic ? "active" : ""}" data-act="topic" data-v="${t}">${t[0] === "@" ? "本章全部" : t.slice(t.indexOf(" · ") + 3)}　${cnt(t)}</button>`).join("") + `</div>` : "");
+    })();
 
   const list = document.getElementById("list");
-  let qs = Q.filter(q => topic === "全部" || q.topic === topic);
+  let qs = Q.filter(q => inT(q, topic));
   if (view === "wb") qs = qs.filter(q => S.wb[q.id]);
   if (!qs.length) {
     list.innerHTML = `<div class="empty">${view === "wb" ? "错题本是空的。在「全部题目」里标为错的题会自动加进来。" : "这个分类没有题目。"}</div>`;
